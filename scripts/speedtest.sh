@@ -83,7 +83,9 @@ SPDTST_LAUNCH_CMD="${SPDTST_BIN} &"
 if [ "$SPDTST_DEVICE" = "XI6" ]; then
     TYPE_CMD="curl -d '{\"paramList\" : [{\"name\" : \"Device.IP.Diagnostics.X_RDKCENTRAL-COM_SpeedTest.ClientType\"}]}'"
     TYPE_CMD="${TYPE_CMD} http://127.0.0.1:10999 2>&1 | grep value | cut -d \\\" -f 10"
-
+elif [ "$SPDTST_DEVICE" = "TP" ]; then # decide client type for hisense TV based on box type
+    TYPE_CMD="curl -d '{\"paramList\" : [{\"name\" : \"Device.IP.Diagnostics.X_RDKCENTRAL-COM_SpeedTest.ClientType\"}]}'"
+    TYPE_CMD="${TYPE_CMD} http://127.0.0.1:10999 2>&1 | grep value | cut -d \\\" -f 10"
 else # rest of the devices on dmcli
     TYPE_CMD="dmcli eRT getv Device.IP.Diagnostics.X_RDKCENTRAL-COM_SpeedTest.ClientType"
     TYPE_CMD="$TYPE_CMD | grep value | cut -d ":" -f 3 | tr -d ' '"
