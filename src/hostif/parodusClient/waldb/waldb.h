@@ -18,10 +18,10 @@
 */
 #ifndef _WALDB_H
 #define _WALDB_H
+#include<glib.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
-#include<glib.h>
 /**
  * @brief Database Error codes.
  */
