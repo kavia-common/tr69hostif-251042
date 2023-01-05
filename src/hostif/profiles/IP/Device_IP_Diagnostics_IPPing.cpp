@@ -59,10 +59,7 @@ int hostIf_IP_Diagnostics_IPPing::handleGetMsg (HOSTIF_MsgData_t* stMsgData)
     else
     {
         std::string value = store.value (stMsgData->paramName, "");
-
-        stMsgData->paramtype = hostIf_StringType;
-        stMsgData->paramLen = value.length ();
-        strncpy (stMsgData->paramValue, value.c_str (), stMsgData->paramLen);
+        putValue(stMsgData, value);
         stMsgData->faultCode = fcNoFault;
         ret = OK;
     }
@@ -84,7 +81,7 @@ int hostIf_IP_Diagnostics_IPPing::handleSetMsg (HOSTIF_MsgData_t* stMsgData)
         RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Unsupported parameter '%s'\n", __FUNCTION__, stMsgData->paramName);
         stMsgData->faultCode = fcInvalidParameterName;
     }
-    else if (false == store.setValue (stMsgData->paramName, stMsgData->paramValue))
+    else if (false == store.setValue (stMsgData->paramName, getStringValue(stMsgData)))
     {
         stMsgData->faultCode = fcInternalError;
     }
