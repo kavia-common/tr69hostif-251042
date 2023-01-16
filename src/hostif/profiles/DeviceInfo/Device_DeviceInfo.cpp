@@ -2276,15 +2276,16 @@ int hostIf_DeviceInfo::set_xOpsDMMoCALogEnabled (HOSTIF_MsgData_t *stMsgData)
 
 int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_IPRemoteSupportEnable(HOSTIF_MsgData_t *stMsgData)
 {
-    const char *status = getStringValue(stMsgData).c_str();
+    std::string status = getStringValue(stMsgData);
 
-    if(0 == strcasecmp(status,"false"))
+    if(0 == strcasecmp(status.c_str(),"false"))
     {
 
         RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"[%s] IPRemoteSupport disable request\n", __FUNCTION__);
         ifstream ifp(IPREMOTE_SUPPORT_STATUS_FILE);
         if(ifp.is_open())
         {
+            ifp.close();
             if(remove(IPREMOTE_SUPPORT_STATUS_FILE) == 0)
             {
                 RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Removed File %s, IPRemoteSupport is disabled\n", __FUNCTION__, IPREMOTE_SUPPORT_STATUS_FILE);
@@ -2292,7 +2293,7 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_IPRemoteSupportEna
         }
 
     }
-    else if(0 == strcasecmp(status,"true"))
+    else if(0 == strcasecmp(status.c_str(),"true"))
     {
         RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"[%s] IPRemoteSupport enable request\n", __FUNCTION__);
         ofstream ofp(IPREMOTE_SUPPORT_STATUS_FILE);
@@ -2551,6 +2552,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_X_RDKCENTRAL_COM_IPRemoteSupportEna
     {
         status="true";
         RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s] %s exists, IpRemoteSupport Status is enabled\n", __FUNCTION__, IPREMOTE_SUPPORT_STATUS_FILE);
+        ifp.close();
 
     }
     else
@@ -2558,6 +2560,8 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_X_RDKCENTRAL_COM_IPRemoteSupportEna
         status="false";
         RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] File not exists, IpRemoteSupport Status is Disabled\n", __FUNCTION__);
     }
+
+
 
     snprintf((char *)stMsgData->paramValue, strlen(stMsgData->paramValue)-1, "%s", status);
     stMsgData->paramtype = hostIf_StringType;
@@ -3250,13 +3254,17 @@ int hostIf_DeviceInfo::set_xRDKCentralComApparmorBlocklist(HOSTIF_MsgData_t *stM
     char *sp = NULL;
     char tmp[128] = {0};
     int ret=NOK;
-
-    fptr = fopen(apparmor_config,"r");
-    tmp_fptr = fopen(apparmor_tmp_config,"w+");
-    if( (!stMsgData->paramValue) || (strlen(stMsgData->paramValue) == 0) ||(tmp_fptr == NULL)) {
-        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Failed to open the file or invalid argument\n");
+    if( (!stMsgData) || (!stMsgData->paramValue) ) {
+        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Invalid argument\n");
         return ret;
     }
+    tmp_fptr = fopen(apparmor_tmp_config,"w+");
+    if(tmp_fptr == NULL)
+    {
+        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Failed to open file %s\n", __FUNCTION__, apparmor_tmp_config);
+        return ret;
+    }
+    fptr = fopen(apparmor_config,"r");
     /* Traversing the Blocklist file and write the contents into tmp file expect the entry in Blocklist if it matches with input arguments */
     if(fptr != NULL ) {
         while(fgets( buf, sizeof(buf), fptr) != NULL)  {
@@ -3284,7 +3292,8 @@ int hostIf_DeviceInfo::set_xRDKCentralComApparmorBlocklist(HOSTIF_MsgData_t *stM
     /* Copying tmp file contents into main file by using rename() */
     if(fptr != NULL)
         fclose(fptr);
-    fclose(tmp_fptr);
+    if(tmp_fptr != NULL)
+        fclose(tmp_fptr);
     if(rename( apparmor_tmp_config, apparmor_config) != 0) {
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Error in renaming  file\n");
         return ret;
@@ -3515,6 +3524,7 @@ int hostIf_DeviceInfo::set_xRDKCentralComNewNtpEnable(HOSTIF_MsgData_t *stMsgDat
             ifstream ifp(NTPENABLED_FILE);
             if(ifp.is_open())
             {
+                ifp.close();
                 if(remove(NTPENABLED_FILE) == 0)
                 {
                     RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Removed File %s, newNTP is disabled\n", __FUNCTION__, NTPENABLED_FILE);
@@ -3834,6 +3844,7 @@ int hostIf_DeviceInfo::set_xRDKCentralComXREContainerRFCEnable(HOSTIF_MsgData_t 
             ifstream ifp(XRE_CONTAINER_SUPPORT_STATUS_FILE);
             if(ifp.is_open())
             {
+                ifp.close();
                 if(remove(XRE_CONTAINER_SUPPORT_STATUS_FILE) == 0)
                 {
                     RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Removed File %s, XRE_ContainerSupport is disabled\n", __FUNCTION__, XRE_CONTAINER_SUPPORT_STATUS_FILE);

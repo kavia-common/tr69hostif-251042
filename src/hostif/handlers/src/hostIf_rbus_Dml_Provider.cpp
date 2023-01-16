@@ -350,10 +350,9 @@ void init_rbus_dml_provider()
 int setRbusStringParam(char *rbusParamName, char* rbusParamValue) {
 
     rbusValue_t value;
-    rbusSetOptions_t opts;
-    opts.commit = true;
+    rbusSetOptions_t opts = {true, 0};
     int ret = RBUS_ERROR_SUCCESS;
-    if(!rbusHandle) {
+    if(NULL == rbusHandle) {
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s][rbusdml] rbusHandle is NULL.\n", __FUNCTION__);
         return NOK;
     }
@@ -378,10 +377,9 @@ int getRbusStringParam(char *rbusParamName, char **rbusParamValue) {
     rbusValueType_t rbusValueType ;
     int ret = RBUS_ERROR_SUCCESS ;
     char *stringValue = NULL;
-    rbusSetOptions_t opts;
-    opts.commit = true;
+    rbusSetOptions_t opts = {true, 0};
 
-    if(!rbusHandle) {
+    if(NULL == rbusHandle) {
         printf("rbusHandle is NULL\n");
         return NOK;
     }
