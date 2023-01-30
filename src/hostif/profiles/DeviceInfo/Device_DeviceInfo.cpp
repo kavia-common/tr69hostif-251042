@@ -3448,6 +3448,10 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFC(HOSTIF_MsgData_t * stMsgData)
     {
         ret = set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerIssueType(stMsgData);
     }
+    else if (strcasecmp(stMsgData->paramName,RDK_REMOTE_DEBUGGER_WEBCFGDATA) == 0)
+    {
+        ret = set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerWebCfgData(stMsgData);
+    }
 #endif
 #ifdef ENABLE_LLAMA_PLATCO
     else if (!strcasecmp(stMsgData->paramName, "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.VideoTelemetry.FrequncyMinutes"))
@@ -3673,23 +3677,76 @@ int hostIf_DeviceInfo::get_xRDKCentralComRFCAccountId(HOSTIF_MsgData_t *stMsgDat
 #ifdef USE_REMOTE_DEBUGGER
 int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerIssueType (HOSTIF_MsgData_t *stMsgData)
 {
-    RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Entering... \n",__FUNCTION__);
-    RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Param Value is %s \n",__FUNCTION__, stMsgData->paramValue);
+    char *issueStr = NULL;
+    int len = 0;
+    int retVal = NOK;
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Entering... \n",__FUNCTION__);
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Param Value is %s \n",__FUNCTION__, stMsgData->paramValue);
 
-    strncpy(issueStr,stMsgData->paramValue,sizeof(issueStr)-1);
-    RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Issue string Value is %s \n",__FUNCTION__, issueStr);
-    RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] CAlling IARM_Bus_BroadcastEvent %s %d for %s \n",__FUNCTION__, IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, IARM_BUS_RDK_REMOTE_DEBUGGER_ISSUETYPE, issueStr);
-    if (IARM_Bus_BroadcastEvent(IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, (IARM_EventId_t) IARM_BUS_RDK_REMOTE_DEBUGGER_ISSUETYPE, (void *) &issueStr, sizeof(issueStr)) == IARM_RESULT_SUCCESS)
+    len = strlen(stMsgData->paramValue) + 1;
+    issueStr = (char *)malloc(len);
+    if(issueStr == NULL)
     {
-        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] SUCCESS: RDK Remote Debugger IARM BroadcastEvent %s \n",__FUNCTION__);
+        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s %d] Memory Allocation Failed.\n",__FUNCTION__,__LINE__);
+	return retVal;
+    }
+
+    memset(issueStr,'\0',len);
+
+    strncpy(issueStr, stMsgData->paramValue, len);
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Issue string Value is %s \n",__FUNCTION__, issueStr);
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] CAlling IARM_Bus_BroadcastEvent %s %d for %s \n",__FUNCTION__, IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, IARM_BUS_RDK_REMOTE_DEBUGGER_ISSUETYPE, issueStr);
+    if (IARM_Bus_BroadcastEvent(IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, (IARM_EventId_t) IARM_BUS_RDK_REMOTE_DEBUGGER_ISSUETYPE, (void *) issueStr, len) == IARM_RESULT_SUCCESS)
+    {
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] SUCCESS: RDK Remote Debugger IARM BroadcastEvent\n",__FUNCTION__);
+        retVal = OK;
     }
     else
     {
         RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] FAILED: RDK Remote Debugger IARM BroadcastEvent \n",__FUNCTION__);
+        retVal = NOK;
     }
-    RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Exiting... \n",__FUNCTION__);
+    free(issueStr);
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Exiting... \n",__FUNCTION__);
 
-    return OK;
+    return retVal;
+}
+
+int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerWebCfgData (HOSTIF_MsgData_t *stMsgData)
+{
+    char *issueStr = NULL;
+    int len = 0;
+    int retVal = NOK;
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Entering... \n",__FUNCTION__);
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Param Value is %s \n",__FUNCTION__, stMsgData->paramValue);
+
+    len = strlen(stMsgData->paramValue) + 1;
+    issueStr = (char *)malloc(len);
+    if(issueStr == NULL)
+    {
+        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s %d] Memory Allocation Failed.\n",__FUNCTION__,__LINE__);
+	return retVal;
+    }
+
+    memset(issueStr,'\0',len);
+
+    strncpy(issueStr, stMsgData->paramValue, len);
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Issue string Value is %s \n",__FUNCTION__, issueStr);
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Calling IARM_Bus_BroadcastEvent %s %d for %s \n",__FUNCTION__, IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, IARM_BUS_RDK_REMOTE_DEBUGGER_WEBCFGDATA, issueStr);
+    if (IARM_Bus_BroadcastEvent(IARM_BUS_RDK_REMOTE_DEBUGGER_NAME, (IARM_EventId_t) IARM_BUS_RDK_REMOTE_DEBUGGER_WEBCFGDATA, (void *) issueStr, len) == IARM_RESULT_SUCCESS)
+    {
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] SUCCESS: RDK Remote Debugger IARM BroadcastEvent\n",__FUNCTION__);
+        retVal = OK;
+    }
+    else
+    {
+        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] FAILED: RDK Remote Debugger IARM BroadcastEvent \n",__FUNCTION__);
+        retVal = NOK;
+    }
+    free(issueStr);
+    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Exiting... \n",__FUNCTION__);
+
+    return retVal;
 }
 #endif
 
