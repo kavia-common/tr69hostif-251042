@@ -869,6 +869,11 @@
           <unsignedLong/>
         </syntax>
       </parameter>
+      <parameter base="enableLiveLatencyCorrection" access="readWrite" notification="0" maxNotification="2" >
+        <syntax>
+          <boolean/>
+        </syntax>
+      </parameter>
       <parameter base="preferredDrm" access="readWrite" notification="0" maxNotification="2" >
         <syntax>
           <int/>
@@ -905,6 +910,11 @@
         </syntax>
       </parameter>
       <parameter base="info" access="readWrite" notification="0" maxNotification="2" >
+        <syntax>
+          <boolean/>
+        </syntax>
+	</parameter>
+	<parameter base="enableLowLatencyCorrection" access="readWrite" notification="0" maxNotification="2"  >
         <syntax>
           <boolean/>
         </syntax>
