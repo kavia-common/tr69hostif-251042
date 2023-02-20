@@ -289,7 +289,7 @@ bool XBSStoreJournal::setJournalValue(const string &key, const string &value, Ho
         RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: Init Failed, can't handle the request\n", __FUNCTION__);
         return false;
    }
-   BS_JournalData_t journalData;
+   BS_JournalData_t journalData = {"","","","",HostIf_Source_Type_t(), false};
    auto iter = m_dict.find(key);
    if (iter == m_dict.end())
    {

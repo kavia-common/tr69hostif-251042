@@ -84,7 +84,7 @@ int SNMPClientReqHandler::handleSetMsg(HOSTIF_MsgData_t *stMsgData)
 {
     int ret = NOT_HANDLED;
     const char *pSetting;
-    int instanceNumber;
+    int instanceNumber = 0;
     hostIf_snmpAdapter::getLock();
 
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s:%s:%d] Found string as %s\n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramName);

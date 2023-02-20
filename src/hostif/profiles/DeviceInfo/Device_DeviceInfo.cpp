@@ -2730,7 +2730,7 @@ bool hostIf_DeviceInfo::isShortsEnabled()
 // Find localhost port available in specified range for stunnel-client to listen
 int hostIf_DeviceInfo::findLocalPortAvailable()
 {
-    struct sockaddr_in address;
+    struct sockaddr_in address = {0,0,0};
     int sockfd = -1, status;
     int port = MIN_PORT_RANGE;
 
