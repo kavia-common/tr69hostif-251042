@@ -36,6 +36,7 @@
 #include "libIBus.h"
 #include "libIARM.h"
 #include "sysMgr.h"
+#include "pwrMgr.h"
 #if defined MEDIA_CLIENT && defined TR69AGENT_SUPPORT
 #include "integrationSettings.h"
 #endif
@@ -43,6 +44,11 @@
 #include "hostIf_SNMPClient_ReqHandler.h"
 #endif
 #include "waldb.h"
+#include "hostIf_NotificationHandler.h"
+#include "Device_DeviceInfo.h"
+#include "safec_lib.h"
+
+#define X_RDK_RFC_DEEPSLEEP_ENABLE           "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Power.DeepSleepNotification.Enable"
 
 static bool TR69_HostIf_Mgr_Init();
 static bool TR69_HostIf_Mgr_Connect();
@@ -164,6 +170,7 @@ static bool TR69_HostIf_Mgr_Get_RegisterCall()
 #endif
     /* Register Sys manager Event Handler for IARM_TR69_CLIENT for ACS Connection status */
     IARM_Bus_RegisterEventHandler(IARM_BUS_SYSMGR_NAME, IARM_BUS_SYSMGR_SYSSTATE_GATEWAY_CONNECTION, _hostIf_EventHandler);
+    IARM_Bus_RegisterEventHandler(IARM_BUS_PWRMGR_NAME,IARM_BUS_PWRMGR_EVENT_MODECHANGED, _hostIf_EventHandler);
 
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s:%s] Exiting..\n", __FUNCTION__, __FILE__);
     return ret;
@@ -422,6 +429,41 @@ static void _hostIf_EventHandler(const char *owner, IARM_EventId_t eventId, void
 
         set_ACSStatus((gatewayConnState) ? true: false);
 
+    }
+    else if (0 == strcmp(owner, IARM_BUS_PWRMGR_NAME))
+    {
+        errno_t rc = -1;
+        HOSTIF_MsgData_t stRfcData = {0};
+        rc=strcpy_s(stRfcData.paramName,sizeof(stRfcData.paramName), X_RDK_RFC_DEEPSLEEP_ENABLE);
+        if(rc!=EOK)
+        {
+            ERR_CHK(rc);
+        }
+        if((hostIf_DeviceInfo::getInstance(0)->get_xRDKCentralComRFC(&stRfcData) == OK) && (strncmp(stRfcData.paramValue, "true", sizeof("true")) == 0))
+        {
+            IARM_Bus_PWRMgr_EventData_t *param = (IARM_Bus_PWRMgr_EventData_t *)data;
+            IARM_Bus_PWRMgr_PowerState_t curPowerState = param->data.state.curState;
+            IARM_Bus_PWRMgr_PowerState_t newPowerState = param->data.state.newState;
+            const char *event_time = NULL;
+
+            if((newPowerState == IARM_BUS_PWRMGR_POWERSTATE_STANDBY_DEEP_SLEEP) &&
+               (curPowerState != IARM_BUS_PWRMGR_POWERSTATE_STANDBY_DEEP_SLEEP))
+            {
+                event_time = (std::to_string(std::time(nullptr))).c_str(); 
+                NotificationHandler::getInstance()->push_device_deepsleep_notifications("device-enter-deepsleep-state", event_time);
+            }
+            else if((newPowerState != IARM_BUS_PWRMGR_POWERSTATE_STANDBY_DEEP_SLEEP) &&
+                   (curPowerState == IARM_BUS_PWRMGR_POWERSTATE_STANDBY_DEEP_SLEEP))
+            {
+                event_time = (std::to_string(std::time(nullptr))).c_str();
+                NotificationHandler::getInstance()->push_device_deepsleep_notifications("device-exit-deepsleep-state", event_time);
+            }
+        }
+        else 
+        {
+            RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s] RFC Parameter (%s) is disabled, so not sending DeepSleep notification. \n",
+                 __FUNCTION__, X_RDK_RFC_DEEPSLEEP_ENABLE );
+        }
     }
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s:%s] Exiting..\n", __FUNCTION__, __FILE__);
 }

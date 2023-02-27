@@ -299,5 +299,47 @@ void NotificationHandler::push_device_mgmt_notifications(char* delay, char* time
     }
 }
 
+
+void NotificationHandler::push_device_deepsleep_notifications(const char* deepsleep_status, const char* event_time)
+{
+    cJSON *notifyPayload = NULL;
+
+    LOG_ENTRY_EXIT;
+
+    notifyPayload = cJSON_CreateObject();
+
+    if(notifyPayload != NULL)
+    {
+        cJSON_AddStringToObject(notifyPayload,"device_id", getNotifySource ());
+
+        // Add Firmware Name
+        char *fw_name = NULL;
+        HOSTIF_MsgData_t stMgsData = {0};
+        hostIf_DeviceInfo::getInstance(0)->get_X_RDK_FirmwareName(&stMgsData);
+        fw_name = stMgsData.paramValue;
+        RDK_LOG (RDK_LOG_DEBUG, LOG_PARODUS_IF, "fw_name is %s\n", fw_name);
+
+        if(fw_name != NULL)
+        {
+            cJSON_AddStringToObject(notifyPayload,"fw-name", fw_name);
+        }
+
+        if(deepsleep_status !=NULL)
+        {
+            cJSON_AddStringToObject(notifyPayload,"status", deepsleep_status);
+        }
+
+        if(event_time !=NULL)
+        {
+            cJSON_AddStringToObject(notifyPayload,"event-time", event_time);
+        }
+
+        char* payload = cJSON_PrintUnformatted (notifyPayload);
+        cJSON_Delete(notifyPayload);
+
+        const char *destination = "event:device-status";
+        NotificationHandler::getInstance()->pushNotification(destination, payload);
+    }
+}
 /** @} */
 /** @} */
