@@ -339,6 +339,10 @@ static void get_parodus_url(char *parodus_url, char *client_url)
                  }
                  free(webpaCfgFile);//CID:18606 - Resource leak
             }
+            else
+            {
+                fclose(fp);
+            }
         }
     }
     else

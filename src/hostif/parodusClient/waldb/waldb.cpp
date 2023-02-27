@@ -226,16 +226,18 @@ int getNumberofInstances(const char* paramName)
                 *parametervalArr = NULL; //CID:44089 - Reverse_inull
             }
             ret = (WDMP_STATUS *) malloc(sizeof(WDMP_STATUS));
-            retCount = (size_t *) malloc(sizeof(size_t));
             if(ret == NULL)
             {
                 RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"ret is null\n");
+                free(parametervalArr);
                 return instanceCount;
             }
+            retCount = (size_t *) malloc(sizeof(size_t));
             if(retCount == NULL)
             {
                 RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"ret is null\n");
                 free(ret);
+                free(parametervalArr);
                 return instanceCount;
             }
             getValues(const_cast<const char**>(getParamList), 1, &parametervalArr, &retCount,&ret);

@@ -224,12 +224,16 @@ int SNMPClientReqHandler::handleSetAttributesMsg(HOSTIF_MsgData_t *stMsgData)
     	    }
             g_hash_table_insert(notifyhash,notifyKey,notifyValuePtr);
             ret = OK;
+            free(notifyKey);
+            free(notifyValuePtr);
         }
         else
         {
             ret = NOK;
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%s:%d] Not able to allocate Notify pointer %s\n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramName);
         }
+        free(notifyKey); //CID 87911
+        free(notifyValuePtr);
     }
     else
     {

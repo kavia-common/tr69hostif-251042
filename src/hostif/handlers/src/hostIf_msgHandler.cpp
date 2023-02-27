@@ -450,6 +450,8 @@ bool hostIf_ConfigProperties_Init()
     if(!g_key_file_load_from_file(key_file, argList.confFile, G_KEY_FILE_KEEP_COMMENTS, &error))
     {
         RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"%s", error->message);
+        g_key_file_free(key_file);
+        g_error_free(error);
         return false;
     }
     else
@@ -543,6 +545,7 @@ bool hostIf_ConfigProperties_Init()
     }
 
     g_key_file_free(key_file);
+    g_error_free(error);
 
     return true;
 }

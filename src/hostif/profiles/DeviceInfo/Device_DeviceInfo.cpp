@@ -3199,8 +3199,12 @@ static bool ValidateInput_Arguments(char *input, FILE *tmp_fptr)
     char *sptr=NULL;
     char tmp[64]= {0};
     char *arg=NULL;
+    if(tmp_fptr == NULL){
+        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"tmp_fptr empty, returning false\n");
+        return FALSE;
+    }
     dir=opendir(apparmor_profiledir);
-    if( (dir == NULL) || (tmp_fptr == NULL) ) {
+    if(dir == NULL) {
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Failed to open Apparmor Profile directory\n");
         return FALSE;
     }
