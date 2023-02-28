@@ -127,7 +127,6 @@ void *ResetFunc(void *);
 
 
 static int get_ParamValue_From_TR69Agent(HOSTIF_MsgData_t *);
-static int get_PartnerId_From_Script(string& );
 static char stbMacCache[TR69HOSTIFMGR_MAX_PARAM_LEN] = {'\0'};
 static string reverseSSHArgs;
 map<string,string> stunnelSSHArgs;
@@ -2447,7 +2446,7 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_Syndication_Partne
     return OK;
 }
 
-int static get_PartnerId_From_Script( string& current_PartnerId )
+int hostIf_DeviceInfo::get_PartnerId_From_Script( string& current_PartnerId )
 {
     FILE *deviceIdScript = NULL;
     char scriptoutput[SCRIPT_OUTPUT_BUFFER_SIZE] = {0};

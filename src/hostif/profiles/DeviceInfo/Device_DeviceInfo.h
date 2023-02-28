@@ -843,6 +843,21 @@ public:
      */
     static int get_Device_DeviceInfo_ProcessorNumberOfEntries(HOSTIF_MsgData_t *);
 
+     /**
+     * @brief get_PartnerId_From_Script.
+     *
+     * get partnerID from script
+     *
+     * @return The status of the operation.
+     *
+     * @retval OK if it is successful.
+     * @retval ERR_INTERNAL_ERROR if not able to fetch from device.
+     *
+     * @execution Synchronous.
+     *
+     */
+    static int get_PartnerId_From_Script(string& );
+
     /**
      * @brief get_Device_DeviceInfo_VendorLogFileNumberOfEntries.
      *

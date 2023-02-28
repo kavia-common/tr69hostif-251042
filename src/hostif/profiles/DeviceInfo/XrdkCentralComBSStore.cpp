@@ -23,7 +23,7 @@
 #include <string>
 #include <ctype.h>
 #include <curl/curl.h>
-
+#include "Device_DeviceInfo.h"
 #include "XrdkCentralComBSStore.h"
 #include "hostIf_utils.h"
 #include "rfcapi.h"
@@ -92,83 +92,11 @@ void XBSStore::getAuthServicePartnerID()
         }
 
         string newPartnerId = "";
-        string response;
-        string postData;
-        string tokenheader;
 
-        CURL *curl = curl_easy_init();
-        if(curl)
-        {
-            RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: call curl to get partner ID..\n", __FUNCTION__);
-            std::string sToken = get_security_token();
-	    if(sToken.empty()) {
-               RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: Thunder security token is empty..\n", __FUNCTION__);
-            }
-            tokenheader = "Authorization: Bearer " + sToken;
+	int ret = hostIf_DeviceInfo::get_PartnerId_From_Script(newPartnerId);
+	RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF,"%s PartnerID = %s get_PartnerId_From_Script returned %d \n", __FUNCTION__,newPartnerId.c_str(), ret);
 
-            postData = "{\"jsonrpc\":\"2.0\",\"id\":\"3\",\"method\": \"org.rdk.AuthService.getDeviceId\" }";
-
-            struct curl_slist *list = NULL;
-
-            list = curl_slist_append(list, tokenheader.c_str());
-            list = curl_slist_append(list, "Content-Type: application/json");
-
-            curl_easy_setopt(curl, CURLOPT_HTTPHEADER, list);
-            curl_easy_setopt(curl, CURLOPT_POST, 1L);
-            curl_easy_setopt(curl, CURLOPT_POSTFIELDS, postData.c_str());
-            curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeCurlResponse);
-            curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
-            curl_easy_setopt(curl, CURLOPT_URL, JSONRPC_URL);
-
-            CURLcode res = curl_easy_perform(curl);
-            long http_code = 0;
-            curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
-            RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: curl response : %d http response code: %ld\n", __FUNCTION__, res, http_code);
-            curl_easy_cleanup(curl);
-            curl_slist_free_all(list);
-
-            if(res == CURLE_OK)
-            {
-                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: curl response string = %s\n", __FUNCTION__, response.c_str());
-                cJSON* root = cJSON_Parse(response.c_str());
-                if(root)
-                {
-                    cJSON* jsonObj    = cJSON_GetObjectItem(root, "result");
-                    if(jsonObj)
-                    {
-                       cJSON* partnerID    = cJSON_GetObjectItem(jsonObj, "partnerId");
-                       if(partnerID && partnerID->type == cJSON_String && partnerID->valuestring && strlen(partnerID->valuestring) > 0)
-                       {
-                          RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "Found partnerID value = %s\n", partnerID->valuestring);
-                          newPartnerId = partnerID->valuestring;
-                       }
-                       else
-                       {
-                          RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] json parse error, no \"partnerId\" in the output from Thunder plugin\n", __FUNCTION__);
-                          cJSON_Delete(root);
-                          return;
-                       }
-                     }
-                     else
-                     {
-                         RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] json parse error, no \"result\" in the output from Thunder plugin\n", __FUNCTION__);
-                         cJSON_Delete(root);
-                         return;
-                     }
-
-                    cJSON_Delete(root);
-                 }
-                 else
-                 {
-                     RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: json parse error\n", __FUNCTION__);
-                 }
-            }
-        }
-        else
-        {
-            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: curl init failed\n", __FUNCTION__);
-        }
-        if(newPartnerId.length() > 0)
+        if(ret == OK && newPartnerId.length() > 0)
         {
             string storedPartnerId = xbsInstance->getRawValue(TR181_PARTNER_ID_KEY);
             if (newPartnerId.compare(storedPartnerId) != 0)
@@ -274,7 +202,7 @@ bool XBSStore::loadFromJson()
     if (partnerId.length() == 0)
     {
         RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: waiting on partnerId..\n", __FUNCTION__);
-        return false;
+	return false;
     }
 
     ifstream ifs_json(BS_JSON_FILE);
