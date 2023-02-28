@@ -357,7 +357,7 @@ static WDMP_STATUS invokeHostIfAPI(REQ_TYPE reqType, param_t *param, HostIf_Sour
     else
     {
         param->value = strdup("");
-        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"Failed in hostIf_msgHandler, with return value: %d\n", result);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"Failed in hostIf_msgHandler, with return value: %d\n", result);
         if(result == fcInvalidParameterValue)
             wdmpStatus = WDMP_ERR_INVALID_PARAMETER_VALUE;
         else

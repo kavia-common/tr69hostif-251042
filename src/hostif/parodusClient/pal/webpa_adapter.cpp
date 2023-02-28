@@ -240,7 +240,7 @@ void processRequest(char *reqPayload,char *transactionId, char **resPayload)
         case GET_ATTRIBUTES:
         {
             
-            RDK_LOG(RDK_LOG_INFO,LOG_PARODUS_IF,"Processing GETATTR request \n");
+            RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"Processing GETATTR request \n");
             RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"Request:> ParamCount = %zu\n",reqObj->u.getReq->paramCnt);
             resObj->paramCnt = reqObj->u.getReq->paramCnt;
             resObj->retStatus = (WDMP_STATUS *) malloc(sizeof(WDMP_STATUS)*resObj->paramCnt);
@@ -284,7 +284,7 @@ void processRequest(char *reqPayload,char *transactionId, char **resPayload)
         case SET:
         case SET_ATTRIBUTES:
         {    
-            RDK_LOG(RDK_LOG_INFO,LOG_PARODUS_IF,"Processing SET/SETATTR request \n");
+            RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"Processing SET/SETATTR request \n");
             WDMP_STATUS *retList = (WDMP_STATUS *) calloc(resObj->paramCnt, sizeof(WDMP_STATUS));
             RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"Request:> ParamCount = %zu\n",reqObj->u.setReq->paramCnt);
             resObj->paramCnt = reqObj->u.setReq->paramCnt;
