@@ -33,7 +33,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.MTLS.mTlsCrashdumpUpload.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "comcast" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
@@ -74,7 +78,11 @@
         "Device.DeviceInfo.X_RDKCETNRAL-COM_RFC.Feature.DtmAnalytics.RecordsToBuffer" : "5",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "comcast-dev" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
@@ -114,7 +122,11 @@
         "Device.DeviceInfo.X_RDKCETNRAL-COM_RFC.Feature.DtmAnalytics.RecordsToBuffer" : "5",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "sky-de" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -155,7 +167,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.MTLS.mTlsCrashdumpUpload.Enable" : "true",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-eu.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-eu.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
     "sky-italia" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -195,7 +211,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-eu.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-eu.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
     "sky-uk" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -235,7 +255,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-eu.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-eu.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
    "sky-uk-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -275,7 +299,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-eu.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-eu.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
     "sky-deu" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -313,7 +341,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-eu.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-eu.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
    "sky-deu-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -351,7 +383,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-eu.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-eu.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
   "sky-it" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -389,7 +425,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-eu.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-eu.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
    "sky-it-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -427,7 +467,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-eu.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-eu.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-eu.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
    "foxtel" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -467,7 +511,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-apac.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-apac.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-apac.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-apac.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/S3.cgi"
    },
    "foxtel-dev" : {
        "Device.Time.NTPServer1" : "devicetime1.sky.com",
@@ -507,7 +555,11 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
        "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt-apac.comcast.net:8080",
        "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt-apac.comcast.net:8080/issue",
-       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-apac.comcast.net"
+       "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt-apac.comcast.net",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/upload_dump.cgi",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+       "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/S3.cgi"
    },
    "xglobal" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
@@ -546,7 +598,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.MTLS.mTlsCrashdumpUpload.Enable" : "true",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://secure.ssr.coast.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://secure.ssr.coast.xcal.tv/cgi-bin/S3.cgi"
    },
    "cox" : {
         "Device.Time.NTPServer1" : "cpentp.services.cox.net",
@@ -583,7 +639,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "cox-hospitality" : {
         "Device.Time.NTPServer1" : "cpentp.services.cox.net",
@@ -620,7 +680,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "cox-dev" : {
         "Device.Time.NTPServer1" : "cpentp.services.coxlab.net",
@@ -657,7 +721,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "cox-qa" : {
         "Device.Time.NTPServer1" : "cpentp.services.cox.net",
@@ -694,7 +762,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "MIT" : {
         "Device.Time.NTPServer1" : "time.xfinity.com",
@@ -728,7 +800,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "shaw" : {
         "Device.Time.NTPServer1" : "ntp.shawcable.net",
@@ -765,7 +841,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "shaw-dev" : {
         "Device.Time.NTPServer1" : "ntp.shawcable.net",
@@ -802,7 +882,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "rogers" : {
         "Device.Time.NTPServer1" : "pool.ntp.net.rogers.com",
@@ -837,7 +921,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "rogers-dev" : {
         "Device.Time.NTPServer1" : "pool.ntp.net.rogers.com",
@@ -872,7 +960,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "videotron" : {
         "Device.Time.NTPServer1" : "vl-vi-ntp001.ip.videotron.ca",
@@ -909,7 +1001,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "charter" : {
         "Device.Time.NTPServer1" : "2.us.pool.ntp.org",
@@ -946,7 +1042,11 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    },
    "charter-dev" : {
         "Device.Time.NTPServer1" : "2.us.pool.ntp.org",
@@ -983,6 +1083,10 @@
         "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.DtmAnalytics.Enable" : "false",
         "Device.X_RDK_WebPA_Server.URL" : "https://fabric.xmidt.comcast.net:8080",
         "Device.X_RDK_WebPA_TokenServer.URL" : "https://issuer.xmidt.comcast.net:8080/issue",
-        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net"
+        "Device.X_RDK_WebPA_DNSText.URL" : "fabric.xmidt.comcast.net",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.CrashportalEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/upload_dump.cgi",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.Enable" : "true",
+        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.ccp.xcal.tv/cgi-bin/S3.cgi"
    }
 }
