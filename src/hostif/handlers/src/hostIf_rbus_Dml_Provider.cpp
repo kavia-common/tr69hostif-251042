@@ -95,6 +95,41 @@ static void convert2hostIfDataType(char *ParamDataType, HostIf_ParamType_t* pPar
         *pParamType = hostIf_StringType;
 }
 
+static int convertRbus2hostIfDataType (rbusValueType_t type, HostIf_ParamType_t* pParamType)
+{
+    int error = 0;
+    switch(type)
+    {
+        case RBUS_BOOLEAN:
+            *pParamType = hostIf_BooleanType;
+            break;
+        case RBUS_INT8:
+        case RBUS_INT16:
+        case RBUS_INT32:
+            *pParamType = hostIf_IntegerType;
+            break;
+        case RBUS_UINT8:
+        case RBUS_UINT16:
+        case RBUS_UINT32:
+            *pParamType = hostIf_UnsignedIntType;
+            break;
+        case RBUS_INT64:
+        case RBUS_UINT64:
+            *pParamType = hostIf_UnsignedLongType;
+            break;
+        case RBUS_STRING:
+            *pParamType = hostIf_StringType;
+            break;
+        case RBUS_DATETIME:
+            *pParamType = hostIf_DateTimeType;
+            break;
+        default:
+            error = -1;
+            break;
+    }
+    return error;
+}
+
 rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rbusGetHandlerOptions_t* opts)
 {
     LOG_ENTRY_EXIT;
@@ -130,7 +165,7 @@ rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
         {
             if (getParamInfoFromDataModel(dataBaseHandle, name, &dmParam) == 0)
             {
-                RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Invalid Parameter [%d]. \n ", __FUNCTION__);
+                RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Invalid Parameter! \n ", __FUNCTION__);
                 rc = RBUS_ERROR_INVALID_INPUT;
             }
             else
@@ -142,6 +177,8 @@ rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
                 param.reqType = HOSTIF_GET;
                 strncpy (param.paramName, name, TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
                 convert2hostIfDataType(dmParam.dataType, &(param.paramtype));
+                param.bsUpdate = getBSUpdateEnum(dmParam.bsUpdate);
+                param.requestor = HOSTIF_SRC_WEBPA;
                 if(dmParam.defaultValue)
                 {
                     defaultValue = strdup(dmParam.defaultValue);
@@ -226,6 +263,129 @@ rbusError_t TR_Dml_GetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rb
     return rc;
 }
 
+rbusError_t TR_Dml_SetHandler(rbusHandle_t handle, rbusProperty_t inProperty, rbusSetHandlerOptions_t* opts)
+{
+    LOG_ENTRY_EXIT;
+
+    rbusError_t rc = RBUS_ERROR_SUCCESS;
+    DataModelParam dmParam = {0};
+    void *dataBaseHandle = NULL;
+
+    const char *rbusPropName = rbusProperty_GetName(inProperty);
+    rbusValue_t rbusPropValue = rbusProperty_GetValue(inProperty);
+
+    if(!rbusPropName || !rbusPropValue)
+    {
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Invalid input parameters..!!! \n ", __FUNCTION__);
+        rc = RBUS_ERROR_INVALID_INPUT;
+    }
+    else
+    {
+        dataBaseHandle = getDataModelHandle();
+
+        if (!dataBaseHandle)
+        {
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Failed to initialized data base handle..!!! \n ", __FUNCTION__);
+            rc = RBUS_ERROR_DESTINATION_RESPONSE_FAILURE;
+        }
+        else
+        {
+            if (getParamInfoFromDataModel(dataBaseHandle, rbusPropName, &dmParam) == 0)
+            {
+                RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Invalid Parameter! \n ", __FUNCTION__);
+                rc = RBUS_ERROR_INVALID_INPUT;
+            }
+            else
+            {
+                if(dmParam.access != NULL && !strcasecmp(dmParam.access, "readOnly"))
+                {
+                    RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s][rbusdml] Parameter is readOnly\n");
+                    rc = RBUS_ERROR_INVALID_OPERATION;
+                }
+                else
+                {
+                    RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s][rbusdml] Valid Parameter..! \n ", __FUNCTION__);
+
+                    rbusValueType_t rbusPropType = rbusValue_GetType(rbusPropValue);
+                    HostIf_ParamType_t inputParamType = hostIf_StringType;
+
+                    HOSTIF_MsgData_t param = { 0 };
+                    memset(&param,0,sizeof(HOSTIF_MsgData_t));
+                    param.reqType = HOSTIF_SET;
+                    strncpy (param.paramName, rbusPropName, TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+                    convert2hostIfDataType(dmParam.dataType, &(param.paramtype));
+                    param.bsUpdate = getBSUpdateEnum(dmParam.bsUpdate);
+                    param.requestor = HOSTIF_SRC_WEBPA;
+
+                    if (convertRbus2hostIfDataType(rbusPropType, &inputParamType))
+                    {
+                        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s][rbusdml] Unsupported rbus property type: %d\n", rbusPropType);
+                        rc = RBUS_ERROR_INVALID_INPUT;
+                    }
+                    else if (inputParamType != param.paramtype)
+                    {
+                        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Parameter type mismatch! Given = %d vs DataModel = %d \n ", __FUNCTION__, inputParamType, param.paramtype);
+                        rc = RBUS_ERROR_INVALID_INPUT;
+                    }
+                    else
+                    {
+                        char *strValue = rbusValue_ToString(rbusPropValue, 0, 0);
+                        switch (param.paramtype)
+                        {
+                            case hostIf_StringType:
+                            case hostIf_DateTimeType:
+                                snprintf(param.paramValue,TR69HOSTIFMGR_MAX_PARAM_LEN, "%s", strValue);
+                                RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: String/Date, Value = %s\n", param.paramValue);
+                                break;
+                            case hostIf_IntegerType:
+                            case hostIf_UnsignedIntType:
+                            {
+                                int ivalue = atoi(strValue);
+                                int *iptr = (int *)param.paramValue;
+                                *iptr = ivalue;
+                                RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: Integer/UnsignedInt, Value = %d\n", param.paramValue);
+                            }
+                            break;
+                            case hostIf_UnsignedLongType:
+                            {
+                                long lvalue = atol(strValue);
+                                long *lptr = (long *)param.paramValue;
+                                *lptr = lvalue;
+                                RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: UnsignedLong, Value = %ul\n", param.paramValue);
+                            }
+                            break;
+                            case hostIf_BooleanType:
+                            {
+                                bool *bptr = (bool *)param.paramValue;
+                                *bptr = (0 == strncasecmp(strValue, "TRUE", 4)|| (isdigit(strValue[0]) && strValue[0] != '0' ));
+                                RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> Type: Boolean, Value = %d\n", param.paramValue);
+                            }
+                            break;
+                            default:
+                                RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> This path should never be reached. param type is %d\n", param.paramtype);
+                                rc = RBUS_ERROR_INVALID_INPUT;
+                        }
+                        free(strValue);
+
+                        if (RBUS_ERROR_SUCCESS == rc)
+                        {
+                            int status = hostIf_SetMsgHandler(&param);
+                            if(status == OK)
+                                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s][rbusdml] rbus set handler success..! \n ", __FUNCTION__);
+                            else
+                            {
+                                RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] rbus set handler failed with %d! \n ", __FUNCTION__, status);
+                                rc = RBUS_ERROR_BUS_ERROR;
+                            }
+                        }
+                    }
+                }
+                freeDataModelParam(dmParam);
+            }
+        }
+    }
+    return rc;
+}
 
 void init_rbus_dml_provider()
 {
@@ -302,15 +462,52 @@ void init_rbus_dml_provider()
                             continue;
                         } else {
                             dataElements[rbus_param_counter].name = strdup(pParamNameList[i]);
+
+                            void *dataBaseHandle = getDataModelHandle();
+                            bool setAllowed = false;
+                            if (!dataBaseHandle)
+                            {
+                                RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Failed to initialized data base handle..!!! \n ", __FUNCTION__);
+                            }
+                            else
+                            {
+                                DataModelParam dmParam = {0};
+                                if (getParamInfoFromDataModel(dataBaseHandle, dataElements[rbus_param_counter].name, &dmParam) == 0)
+                                {
+                                    RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s][rbusdml] Parameter not found. \n ", __FUNCTION__);
+                                }
+                                else
+                                {
+                                    if(dmParam.access != NULL && !strcasecmp(dmParam.access, "readOnly"))
+                                    {
+                                        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s][rbusdml] Parameter is readOnly..\n");
+                                    }
+                                    else
+                                    {
+                                        RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s][rbusdml] Valid for Sethandler..! \n ", __FUNCTION__);
+                                        setAllowed = true;
+                                    }
+                                }
+                                freeDataModelParam(dmParam);
+                            }
+
                             if(strstr(pParamNameList[i],".{i}.")){
-                              RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"[%s] [rbusdml] Parameter [%d] : [ %s ] registered as [RBUS_ELEMENT_TYPE_TABLE]\n", __FUNCTION__, i + 1,pParamNameList[i]);
-                              dataElements[rbus_param_counter].type = RBUS_ELEMENT_TYPE_TABLE;
-                              dataElements[rbus_param_counter].cbTable.getHandler = TR_Dml_GetHandler;
+                                RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"[%s] [rbusdml] Parameter [%d] : [ %s ] registered as [RBUS_ELEMENT_TYPE_TABLE]\n", __FUNCTION__, i + 1,pParamNameList[i]);
+                                dataElements[rbus_param_counter].type = RBUS_ELEMENT_TYPE_TABLE;
+                                dataElements[rbus_param_counter].cbTable.getHandler = TR_Dml_GetHandler;
+                                if (setAllowed)
+                                    dataElements[rbus_param_counter].cbTable.setHandler = TR_Dml_SetHandler;
+                                else
+                                    RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s][rbusdml] set not allowed by DM..! \n ", __FUNCTION__);
                             }
                             else {
                                 RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"[%s] [rbusdml]Parameter [%d] : [ %s ] registered as [RBUS_ELEMENT_TYPE_PROPERTY]\n", __FUNCTION__, i + 1,pParamNameList[i]);
                                 dataElements[rbus_param_counter].type = RBUS_ELEMENT_TYPE_PROPERTY;
                                 dataElements[rbus_param_counter].cbTable.getHandler = TR_Dml_GetHandler;
+                                if (setAllowed)
+                                    dataElements[rbus_param_counter].cbTable.setHandler = TR_Dml_SetHandler;
+                                else
+                                    RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s][rbusdml] set not allowed by DM..! \n ", __FUNCTION__);
                             }
                             rbus_param_counter++ ;
                         }
