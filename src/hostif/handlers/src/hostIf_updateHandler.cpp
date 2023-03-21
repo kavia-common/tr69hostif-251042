@@ -200,6 +200,7 @@ void updateHandler::notifyCallback(IARM_Bus_tr69HostIfMgr_EventId_t event_type, 
 
     eventData.paramtype = paramtype;
     IARM_Bus_BroadcastEvent(IARM_BUS_TR69HOSTIFMGR_NAME, (IARM_EventId_t) event_type, (void *)&eventData, sizeof(eventData));
+#ifdef PARODUS_ENABLE
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s] Inside Parodus :- %s..\n", __FILE__, __FUNCTION__,paramName);
 
     if (IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED == event_type &&
@@ -207,6 +208,7 @@ void updateHandler::notifyCallback(IARM_Bus_tr69HostIfMgr_EventId_t event_type, 
     {
         NotificationHandler::getInstance()->pushValueChangeNotification(eventData);
     }
+#endif
 }
 
 void sendAddRemoveEvents (updateCallback callbackFn, int newValue, int& savedValue, char* objectPath)

@@ -103,8 +103,10 @@ std::mutex mtx_httpServerThreadDone;
 std::condition_variable cv_httpServerThreadDone;
 bool httpServerThreadDone = false;
 
+#if defined(PARODUS_ENABLE)
 // Parodus Init Thread
 pthread_t parodus_init_tid;
+#endif
 
 #ifdef WEBCONFIG_LITE_ENABLE
 pthread_t webconfig_threadId;
@@ -467,6 +469,7 @@ int main(int argc, char *argv[])
     //------------------------------------------------------------------------------
     updateHandler::Init();
 
+#if defined(PARODUS_ENABLE)
     //------------------------------------------------------------------------------
     // Initialize WebPA Module
     //------------------------------------------------------------------------------
@@ -481,7 +484,7 @@ int main(int argc, char *argv[])
     {
         RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"Parodus init thread create failed\n");
     }
-
+#endif
 
 #if defined(WEB_CONFIG_ENABLED)
     initWebConfigMultipartTask(0);
@@ -533,8 +536,10 @@ int main(int argc, char *argv[])
     if(HTTPServerThread)
         g_thread_join(HTTPServerThread);
 #endif
+#if defined(PARODUS_ENABLE)
     if(parodus_init_tid)
         pthread_join(parodus_init_tid,NULL);
+#endif
 
     RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"\n\n----------------------EXITING MAIN PROGRAM----------------------\n");
     return 0 ;
@@ -581,8 +586,10 @@ void exit_gracefully (int sig_received)
         WiFiDevice::shutdown();
 #endif
 
+#if defined(PARODUS_ENABLE)
         // Kill Parodus Thread
         stop_parodus_recv_wait();
+#endif
 
         /*Stop libSoup server and exit Json Thread */
         hostIf_HttpServerStop();

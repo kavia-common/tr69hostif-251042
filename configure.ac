@@ -51,7 +51,7 @@ SNMP_ADAPTER_FLAG=" "
 SYSTEMD_SDNOTIFY_CFLAGS=" "
 SYSTEMD_SDNOTIFY_LDFLAGS=" "
 HWSELFTEST_PROFILE_FLAG=" "
-PAROUDS_ENABLE_FLAG=" "
+PARODUS_ENABLE_FLAG=" "
 NEW_HTTP_SERVER_DISABLE_FLAG=" "
 YOCTO_FLAG=" "
 IS_YOCTO_ENABLED=" "
@@ -396,6 +396,18 @@ AC_ARG_ENABLE([ble-tile-profile],
 	],
     [echo "Bluetooth LE Tile Profile is disabled"])
 
+AC_ARG_ENABLE([parodus],
+        AS_HELP_STRING([--enable-parodus],[enable Parodus Support (default is no)]),
+        [
+          case "${enableval}" in
+           yes) PARODUS_SUPPORT_ENABLED=true
+                PARODUS_ENABLE_FLAG="-DPARODUS_ENABLE";;
+           no) PARODUS_SUPPORT_ENABLED=false AC_MSG_ERROR([Parodus support is disabled]) ;;
+          *) AC_MSG_ERROR([bad value ${enableval} for --enable-parodus ]) ;;
+           esac
+           ],
+         [echo "Parodus support is disabled"])
+
 AM_CONDITIONAL([WITH_MOCA_PROFILE], [test "x$enable_moca" = "xyes"])
 AM_CONDITIONAL([WITH_MOCA20], [test "x$enable_moca2" = "xyes"])
 AM_CONDITIONAL([WITH_WIFI_PROFILE], [test x$WIFI_PROFILE_ENABLE = xtrue])
@@ -415,6 +427,7 @@ AM_CONDITIONAL([WITH_SNMP_ADAPTER], [test x$SNMP_ADAPTER_ENABLE = xtrue])
 AM_CONDITIONAL([ENABLE_BLE_TILE_PROFILE], [test x$ENABLE_BLE_TILE_PROFILE = xtrue])
 AM_CONDITIONAL([WITH_WEBCONFIG_LITE_SUPPORT], [test x$WEBCONFIG_LITE_SUPPORT = xtrue])
 AM_CONDITIONAL([WITH_WEB_CONFIG], [test x$WITH_WEB_CONFIG = xtrue])
+AM_CONDITIONAL([WITH_PARODUS_SUPPORT], [test x$PARODUS_SUPPORT_ENABLED = xtrue])
 
 # Checks for programs.
 AC_PROG_CXX
@@ -472,6 +485,7 @@ AC_SUBST(NEW_HTTP_SERVER_DISABLE_FLAG)
 AC_SUBST(BLE_TILE_PROFILE)
 AC_SUBST(WEBCONFIG_LITE_FLAG)
 AC_SUBST(WEB_CONFIG_ENABLE)
+AC_SUBST(PARODUS_ENABLE_FLAG)
 
 # files to generate via autotools (.am or .in source files)
 AC_CONFIG_FILES([Makefile])

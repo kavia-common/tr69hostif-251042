@@ -192,3 +192,7 @@ tr69hostif_LDADD += $(top_builddir)/src/hostif/httpserver/libhttpserver.la
 else
 AM_CXXFLAGS += $(NEW_HTTP_SERVER_DISABLE_FLAG)
 endif
+
+if WITH_PARODUS_SUPPORT
+AM_CXXFLAGS += $(PARODUS_ENABLE_FLAG)
+endif
