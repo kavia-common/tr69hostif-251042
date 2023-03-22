@@ -474,8 +474,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.eu-1.xcal.tv/cgi-bin/sky-S3.cgi"
    },
    "foxtel" : {
-       "Device.Time.NTPServer1" : "devicetime1.sky.com",
-       "Device.Time.NTPServer2" : "devicetime2.sky.com",
+       "Device.Time.NTPServer1" : "time.streamotion.com.au",
+       "Device.Time.NTPServer2" : "time2.streamotion.com.au",
        "Device.Time.NTPServer3" : "",
        "Device.Time.NTPServer4" : "",
        "Device.Time.NTPServer5" : "",
@@ -518,8 +518,8 @@
        "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogUploadEndpoint.URL" : "https://ssr.xdp.apac-1.xcal.tv/cgi-bin/S3.cgi"
    },
    "foxtel-dev" : {
-       "Device.Time.NTPServer1" : "devicetime1.sky.com",
-       "Device.Time.NTPServer2" : "devicetime2.sky.com",
+       "Device.Time.NTPServer1" : "time.streamotion.com.au",
+       "Device.Time.NTPServer2" : "time2.streamotion.com.au",
        "Device.Time.NTPServer3" : "",
        "Device.Time.NTPServer4" : "",
        "Device.Time.NTPServer5" : "",
