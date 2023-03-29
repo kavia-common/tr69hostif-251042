@@ -2337,6 +2337,12 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_Syndication_Partne
         return NOK;
     }
 
+    if(0 == strcasecmp(n_PartnerId.c_str(),"unknown"))
+    {
+        RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Ignore partnerId = unknown \n", __FUNCTION__);
+        return NOK;
+    }
+
     RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Calling get_PartnerId_From_Script \n",__FUNCTION__);
 
     /* get the value from the script and see if they are different */
