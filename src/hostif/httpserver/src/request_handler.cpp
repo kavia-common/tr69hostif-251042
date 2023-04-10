@@ -163,9 +163,9 @@ static char* getStringValue(HostIf_ParamType_t paramType, char *value)
     case hostIf_BooleanType:
     {
         if(*((bool*)value) == true)
-            strncpy(tempValue, "true", 4);
+            strncpy(tempValue, "true", 5);//length of string+1 for its null terminator
         else
-            strncpy(tempValue, "false", 5);
+            strncpy(tempValue, "false", 6);
         RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF, ">> String value of Boolean = %s\n", tempValue);
     }
     break;

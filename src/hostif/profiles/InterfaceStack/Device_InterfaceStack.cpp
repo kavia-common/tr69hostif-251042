@@ -97,7 +97,8 @@ hostif_InterfaceStack::hostif_InterfaceStack(int dev_id, char *_higherLayer, cha
     memset(backupLowerLayer, '\0', sizeof(backupLowerLayer));
     if(_higherLayer)
     {
-        strncpy(higherLayer, _higherLayer, sizeof(higherLayer));
+        strncpy(higherLayer, _higherLayer, sizeof(higherLayer)-1);
+        higherLayer[sizeof(higherLayer)-1] = '\0';
     }
     else
     {

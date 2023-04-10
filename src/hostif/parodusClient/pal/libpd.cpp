@@ -352,8 +352,8 @@ static void get_parodus_url(char *parodus_url, char *client_url)
     // Set Default value if not configured
     if(!getStatus)
     {
-        strncpy(parodus_url,PARODUS_URL,strlen(PARODUS_URL));
-        strncpy(client_url,PAROUDUS_CLIENT_URL,strlen(PAROUDUS_CLIENT_URL));
+        strncpy(parodus_url,PARODUS_URL,strlen(PARODUS_URL)-1);
+        strncpy(client_url,PAROUDUS_CLIENT_URL,strlen(PAROUDUS_CLIENT_URL)-1);
     }
     RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"Parodus URL formed = %s \n",parodus_url);
     RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"Client URL formed = %s \n",client_url);

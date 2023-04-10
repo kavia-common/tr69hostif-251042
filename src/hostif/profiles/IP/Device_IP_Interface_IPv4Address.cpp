@@ -625,7 +625,8 @@ int hostIf_IPv4Address::get_IPv4Address_AddressingType(HOSTIF_MsgData_t *stMsgDa
         *pChanged = true;
     }
     bCalledAddressingType = true;
-    strncpy (backupAddressingType, addressingType, BUFF_LENGTH_16);
+    strncpy (backupAddressingType, addressingType, BUFF_LENGTH_16-1);
+    backupAddressingType[BUFF_LENGTH_16-1] = '\0';
     strncpy (stMsgData->paramValue, addressingType, BUFF_LENGTH_16);
     stMsgData->paramtype = hostIf_StringType;
     stMsgData->paramLen = strlen (addressingType);

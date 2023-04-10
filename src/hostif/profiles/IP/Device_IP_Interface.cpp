@@ -866,7 +866,7 @@ int hostIf_IPInterface::get_Interface_Type(HOSTIF_MsgData_t *stMsgData, bool *pC
     }
     bCalledType = true;
     strncpy(stMsgData->paramValue,stIPInterfaceInstance.type,TR69HOSTIFMGR_MAX_PARAM_LEN );
-    strncpy(backupType,stIPInterfaceInstance.type,_BUF_LEN_16 );
+    strncpy(backupType,stIPInterfaceInstance.type,_BUF_LEN_16-1 );
     stMsgData->paramtype = hostIf_StringType;
     stMsgData->paramLen = strlen(stIPInterfaceInstance.type);
 

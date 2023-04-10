@@ -449,13 +449,15 @@ static void _hostIf_EventHandler(const char *owner, IARM_EventId_t eventId, void
             if((newPowerState == IARM_BUS_PWRMGR_POWERSTATE_STANDBY_DEEP_SLEEP) &&
                (curPowerState != IARM_BUS_PWRMGR_POWERSTATE_STANDBY_DEEP_SLEEP))
             {
-                event_time = (std::to_string(std::time(nullptr))).c_str(); 
+                std::string event_time_string = std::to_string(std::time(nullptr));
+                event_time = event_time_string.c_str(); 
                 NotificationHandler::getInstance()->push_device_deepsleep_notifications("device-enter-deepsleep-state", event_time);
             }
             else if((newPowerState != IARM_BUS_PWRMGR_POWERSTATE_STANDBY_DEEP_SLEEP) &&
                    (curPowerState == IARM_BUS_PWRMGR_POWERSTATE_STANDBY_DEEP_SLEEP))
             {
-                event_time = (std::to_string(std::time(nullptr))).c_str();
+                std::string event_time_string = std::to_string(std::time(nullptr));
+                event_time = event_time_string.c_str();
                 NotificationHandler::getInstance()->push_device_deepsleep_notifications("device-exit-deepsleep-state", event_time);
             }
         }

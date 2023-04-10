@@ -128,7 +128,8 @@ static void macToLower(char macValue[],char macConverted[])
     int j;
     char *token[32];
     char tmp[32];
-    strncpy(tmp, macValue,sizeof(tmp));
+    strncpy(tmp, macValue,31);
+    tmp[31] = '\0';
     token[i] = strtok(tmp, ":");
     if(token[i]!=NULL)
     {

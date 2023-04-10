@@ -2982,7 +2982,7 @@ int hostIf_DeviceInfo::get_ApparmorBlockListStatus(HOSTIF_MsgData_t * stMsgData)
         return 0;
     }
     else {
-        strncpy( stMsgData->paramValue,info_str,strlen(info_str));
+        strncpy( stMsgData->paramValue,info_str,strlen(info_str)-1);
     }
     return -1;
 }
@@ -3229,7 +3229,7 @@ static bool ValidateInput_Arguments(char *input, FILE *tmp_fptr)
             RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Invalid arguments in the parser:%s\n", token);
             return FALSE;
         }
-        strncpy(tmp,token,sizeof(tmp));
+        strncpy(tmp,token,sizeof(tmp)-1);
         subtoken=strtok_r(tmp,":",&sptr);
         if(subtoken != NULL) {
             sub_string=strstr(files_name, subtoken);
@@ -4663,6 +4663,7 @@ void hostIf_DeviceInfo::systemMgmtTimePathMonitorThr()
             return;
         }
         char buffer[sizeof(struct inotify_event) + NAME_MAX + 1] = {0};
+        buffer[sizeof(buffer) -1] = '\0';
 
         while (1)
         {
