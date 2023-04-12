@@ -72,7 +72,7 @@ static int read_Device_Ethernet_Interface_Stats_Fields(unsigned int ethInterface
     switch(ethInterfaceStatMem)
     {
     case eBytesSent:
-        sprintf(cmd,"cat /sys/class/net/%s/statistics/tx_bytes",ethName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/statistics/tx_bytes",ethName);
 
         fp = popen(cmd,"r");
 
@@ -92,7 +92,7 @@ static int read_Device_Ethernet_Interface_Stats_Fields(unsigned int ethInterface
         break;
 
     case eBytesReceived:
-        sprintf(cmd,"cat /sys/class/net/%s/statistics/rx_bytes",ethName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/statistics/rx_bytes",ethName);
 
         fp = popen(cmd,"r");
 
@@ -114,7 +114,7 @@ static int read_Device_Ethernet_Interface_Stats_Fields(unsigned int ethInterface
     case eUnicastPacketsSent:
     case eMulticastPacketsSent:
     case eBroadcastPacketsSent:
-        sprintf(cmd,"cat /sys/class/net/%s/statistics/tx_packets",ethName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/statistics/tx_packets",ethName);
 
         fp = popen(cmd,"r");
 
@@ -140,7 +140,7 @@ static int read_Device_Ethernet_Interface_Stats_Fields(unsigned int ethInterface
     case eUnicastPacketsReceived:
     case eMulticastPacketsReceived:
     case eBroadcastPacketsReceived:
-        sprintf(cmd,"cat /sys/class/net/%s/statistics/rx_packets",ethName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/statistics/rx_packets",ethName);
 
         fp = popen(cmd,"r");
 
@@ -163,7 +163,7 @@ static int read_Device_Ethernet_Interface_Stats_Fields(unsigned int ethInterface
         break;
 
     case eErrorsSent:
-        sprintf(cmd,"cat /sys/class/net/%s/statistics/tx_errors",ethName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/statistics/tx_errors",ethName);
 
         fp = popen(cmd,"r");
 
@@ -183,7 +183,7 @@ static int read_Device_Ethernet_Interface_Stats_Fields(unsigned int ethInterface
         break;
 
     case eErrorsReceived:
-        sprintf(cmd,"cat /sys/class/net/%s/statistics/rx_errors",ethName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/statistics/rx_errors",ethName);
 
         fp = popen(cmd,"r");
 
@@ -203,7 +203,7 @@ static int read_Device_Ethernet_Interface_Stats_Fields(unsigned int ethInterface
         break;
 
     case eDiscardPacketsSent:
-        sprintf(cmd,"cat /sys/class/net/%s/statistics/tx_dropped",ethName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/statistics/tx_dropped",ethName);
 
         fp = popen(cmd,"r");
 
@@ -224,7 +224,7 @@ static int read_Device_Ethernet_Interface_Stats_Fields(unsigned int ethInterface
 
     case eDiscardPacketsReceived:
     case eUnknownProtoPacketsReceived:
-        sprintf(cmd,"cat /sys/class/net/%s/statistics/rx_dropped",ethName);
+        snprintf(cmd,BUFF_LENGTH, "cat /sys/class/net/%s/statistics/rx_dropped",ethName);
 
         fp = popen(cmd,"r");
 

@@ -539,7 +539,7 @@ int hostIf_STBServiceVideoOutput::getDisplayFormat(HOSTIF_MsgData_t *stMsgData,b
 int hostIf_STBServiceVideoOutput::getName(HOSTIF_MsgData_t *stMsgData,bool *pChanged)
 {
     try {
-        sprintf(stMsgData->paramValue,"%s",vPort.getName().c_str());
+        snprintf(stMsgData->paramValue,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s",vPort.getName().c_str());
         RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] : Value: %s \n",__FUNCTION__, stMsgData->paramValue);
         stMsgData->paramtype = hostIf_StringType;
         stMsgData->paramLen = strlen(stMsgData->paramValue);

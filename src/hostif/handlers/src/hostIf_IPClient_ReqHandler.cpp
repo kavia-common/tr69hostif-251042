@@ -1044,16 +1044,16 @@ void IPClientReqHandler::checkForUpdates()
                     {
                         int tmpNoDev = get_int(msgData.paramValue);
                         char tmp[TR69HOSTIFMGR_MAX_PARAM_LEN] = "";
-                        sprintf(objectPath,"Device.IP.Interface.%d.%s",index,"IPv4AddressNumberOfEntries");
+                        snprintf(objectPath,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.IP.Interface.%d.%s",index,"IPv4AddressNumberOfEntries");
                         while(curNumOfIPv4Interface[index] > tmpNoDev)
                         {
-                            sprintf(tmp,"%s.%d.",objectPath,tmpNoDev);
+                            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.%d.",objectPath,tmpNoDev);
                             mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_REMOVE,tmp, NULL, hostIf_IntegerType);
                             tmpNoDev++;
                         }
                         while(curNumOfIPv4Interface[index] < tmpNoDev)
                         {
-                            sprintf(tmp,"%s.",objectPath);
+                            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.",objectPath);
                             mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_ADD,tmp, NULL, hostIf_IntegerType);
                             tmpNoDev--;
                         }

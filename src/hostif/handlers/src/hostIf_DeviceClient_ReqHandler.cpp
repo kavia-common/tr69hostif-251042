@@ -821,16 +821,16 @@ void DeviceClientReqHandler::checkForUpdates()
     {
         int tmpNoDev = get_int(msgData.paramValue);
         char tmp[TR69HOSTIFMGR_MAX_PARAM_LEN] = "";
-        sprintf(tmp_buff,"Device.DeviceInfo.ProcessStatus.Process");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.DeviceInfo.ProcessStatus.Process");
         while(curNumOfProcess[index] > tmpNoDev)
         {
-            sprintf(tmp,"%s.%d.",tmp_buff,tmpNoDev);
+            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.%d.",tmp_buff,tmpNoDev);
             if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_REMOVE,tmp, NULL, hostIf_IntegerType);
             tmpNoDev++;
         }
         while(curNumOfProcess[index] < tmpNoDev)
         {
-            sprintf(tmp,"%s.",tmp_buff);
+            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.",tmp_buff);
             if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_ADD,tmp, NULL, hostIf_IntegerType);
             tmpNoDev--;
         }
@@ -842,16 +842,16 @@ void DeviceClientReqHandler::checkForUpdates()
     {
         int tmpNoDev = get_int(msgData.paramValue);
         char tmp[TR69HOSTIFMGR_MAX_PARAM_LEN] = "";
-        sprintf(tmp_buff,"Device.DeviceInfo.Processor");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.DeviceInfo.Processor");
         while(curNumOfProcessor[index] > tmpNoDev)
         {
-            sprintf(tmp,"%s.%d.",tmp_buff,tmpNoDev);
+            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.%d.",tmp_buff,tmpNoDev);
             if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_REMOVE,tmp, NULL, hostIf_IntegerType);
             tmpNoDev++;
         }
         while(curNumOfProcessor[index] < tmpNoDev)
         {
-            sprintf(tmp,"%s.",tmp_buff);
+            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.",tmp_buff);
             if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_ADD,tmp, NULL, hostIf_IntegerType);
             tmpNoDev--;
         }

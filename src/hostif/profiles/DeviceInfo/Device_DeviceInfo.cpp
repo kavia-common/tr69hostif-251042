@@ -432,8 +432,8 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_SoftwareVersion(HOSTIF_MsgData_t * 
                         while(isspace(*tmpStr)) {
                             tmpStr++;
                         }
-                        strcat(version, ".");
-                        strcat(version,tmpStr);
+                        strncat(version, ".", 2);
+                        strncat(version,tmpStr, strlen(tmpStr));
                         isJenkinsbuild = true;
                     }
                     if(versionFlag &&isJenkinsbuild)
@@ -1059,7 +1059,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_FirstUseDate(HOSTIF_MsgData_t * stM
     tm = gmtime(&(st.st_mtime));
     strftime(buffer, sizeof(buffer),  "%Y-%m-%dT%H:%M:%S", tm);  //CID:81299 - OVERRUN
     strftime(timeZoneTmp, sizeof(timeZoneTmp),  "%z", tm);
-    sprintf(buffer + strlen(buffer), ".%.6d%s", tm->tm_sec, timeZoneTmp);
+    snprintf(buffer + strlen(buffer),(sizeof(buffer) - strlen(buffer)), ".%.6d%s", tm->tm_sec, timeZoneTmp);
 
     stMsgData->paramtype = hostIf_StringType;
     stMsgData->paramLen = strlen(buffer);
@@ -2240,7 +2240,7 @@ int hostIf_DeviceInfo::set_xOpsDMUploadLogsNow (HOSTIF_MsgData_t *stMsgData)
     {
         /*@ TODO: Execute the script;*/
         RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Start executing script to upload logs... \n",__FUNCTION__);
-        sprintf(syscommand,"%s &", LOG_UPLOAD_SCR);
+        snprintf(syscommand,256,"%s &", LOG_UPLOAD_SCR);
         system(syscommand);
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Successfully executed %s. \n", syscommand);
     }
@@ -2716,7 +2716,7 @@ int hostIf_DeviceInfo::get_xOpsDMMoCALogPeriod (HOSTIF_MsgData_t *stMsgData)
 bool hostIf_DeviceInfo::isShortsEnabled()
 {
     HOSTIF_MsgData_t stRfcData = {0};
-    strcpy(stRfcData.paramName, SHORTS_RFC_ENABLE);
+    strncpy(stRfcData.paramName, SHORTS_RFC_ENABLE, strlen(SHORTS_RFC_ENABLE));
 
     if((get_xRDKCentralComRFC(&stRfcData) == OK) && (strncmp(stRfcData.paramValue, "true", sizeof("true")) == 0))
     {
@@ -3006,7 +3006,7 @@ int hostIf_DeviceInfo::get_xOpsDeviceMgmtForwardSSHEnable(HOSTIF_MsgData_t * stM
         while( fgets ( dataToBeRead, 50, fp ) != NULL )
         {
             p = strchr(dataToBeRead,'=');
-            sprintf( ForwardSSH,"%s", ++p ) ;
+            snprintf( ForwardSSH,10,"%s", ++p ) ;
             RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s] Enable value:%s --> Parameter[%s]\n", __FUNCTION__, ForwardSSH, stMsgData->paramName);
             if( strcmp( ForwardSSH,"true"))
             {
@@ -4627,8 +4627,8 @@ void hostIf_DeviceInfo::systemMgmtTimePathMonitorThr()
             //system_manageable_time = get_system_manageble_time();
             system_manageable_time = get_device_manageble_time();
             HOSTIF_MsgData_t stMsgData = {0};
-            sprintf(stMsgData.paramName, "%s", X_OPS_RPC_DEV_MANAGEABLE_NOTIFICATION);
-            sprintf(stMsgData.paramValue, "%ld", system_manageable_time);
+            snprintf(stMsgData.paramName,TR69HOSTIFMGR_MAX_PARAM_LEN, "%s", X_OPS_RPC_DEV_MANAGEABLE_NOTIFICATION);
+            snprintf(stMsgData.paramValue,TR69HOSTIFMGR_MAX_PARAM_LEN, "%ld", system_manageable_time);
 
             RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%d] Set [%s] to send the notification. \n",__FUNCTION__,__LINE__, X_OPS_RPC_DEV_MANAGEABLE_NOTIFICATION);
             hostIf_SetMsgHandler(&stMsgData);
@@ -4687,8 +4687,8 @@ void hostIf_DeviceInfo::systemMgmtTimePathMonitorThr()
                 if(is_webpa_ready) {
                     system_manageable_time = get_device_manageble_time();
                     HOSTIF_MsgData_t stMsgData = {0};
-                    sprintf(stMsgData.paramName, "%s", X_OPS_RPC_DEV_MANAGEABLE_NOTIFICATION);
-                    sprintf(stMsgData.paramValue, "%ld", system_manageable_time);
+                    snprintf(stMsgData.paramName,TR69HOSTIFMGR_MAX_PARAM_LEN, "%s", X_OPS_RPC_DEV_MANAGEABLE_NOTIFICATION);
+                    snprintf(stMsgData.paramValue,TR69HOSTIFMGR_MAX_PARAM_LEN, "%ld", system_manageable_time);
                     hostIf_SetMsgHandler(&stMsgData);
                     break;
                 }

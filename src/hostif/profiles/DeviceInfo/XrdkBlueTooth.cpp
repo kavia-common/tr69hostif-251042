@@ -921,9 +921,9 @@ int hostIf_DeviceInfoRdk_xBT::getPairedDevice_Profile(HOSTIF_MsgData_t *stMsgDat
         if((devIndex && pairedDevList.m_numOfDevices) && (devIndex <= pairedDevList.m_numOfDevices)) {
             for (int i = 0; i < pairedDevList.m_deviceProperty[devIndex-1].m_serviceInfo.m_numOfService; i++)
             {
-                strcat(serviceInfo, pairedDevList.m_deviceProperty[devIndex-1].m_serviceInfo.m_profileInfo[i].m_profile);
+                strncat(serviceInfo, pairedDevList.m_deviceProperty[devIndex-1].m_serviceInfo.m_profileInfo[i].m_profile, TR69HOSTIFMGR_MAX_PARAM_LEN-1);
                 if ( (i + 1) < pairedDevList.m_deviceProperty[devIndex-1].m_serviceInfo.m_numOfService)
-                    strcat(serviceInfo, ",");
+                    strncat(serviceInfo, ",", 2);
             }
 
             RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"[%s]xBlueTooth: The Paired Devices (index : %d) profile is \'%s\'.\n", __FUNCTION__, devIndex-1, serviceInfo);
@@ -1349,9 +1349,9 @@ int hostIf_DeviceInfoRdk_xBT::getDeviceInfo_Profile(HOSTIF_MsgData_t *stMsgData)
             memset (&serviceInfo, '\0', sizeof(serviceInfo));
             for (int i = 0; i < deviceProperty.m_serviceInfo.m_numOfService; i++)
             {
-                strcat(serviceInfo, deviceProperty.m_serviceInfo.m_profileInfo[i].m_profile);
+                strncat(serviceInfo, deviceProperty.m_serviceInfo.m_profileInfo[i].m_profile, TR69HOSTIFMGR_MAX_PARAM_LEN-1);
                 if ( (i + 1) < deviceProperty.m_serviceInfo.m_numOfService)
-                    strcat(serviceInfo, ",");
+                    strncat(serviceInfo, ",", 2);
             }
 
             RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"[%s:%d]xBlueTooth: Profile is \'%s\'.\n", __FUNCTION__, __LINE__, serviceInfo);

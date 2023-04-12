@@ -226,7 +226,7 @@ bool hostIf_initalize_ConfigManger()
     paramMgrhash = g_hash_table_new(g_str_hash, g_int_equal);
     if(paramMgrhash)
     {
-        while (fscanf( fp, "%s %s", param, mgr) != EOF)
+        while (fscanf( fp, "%99s %15s", param, mgr) != EOF)
         {
             if(strcasecmp(mgr, "deviceMgr") == 0)
             {

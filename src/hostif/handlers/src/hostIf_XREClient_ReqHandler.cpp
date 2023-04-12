@@ -495,18 +495,18 @@ void XREClientReqHandler::checkForUpdates()
     {
         short tmpNoDev = get_int(msgData.paramValue);
         char tmp[TR69HOSTIFMGR_MAX_PARAM_LEN] = "";
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable");
 
         while(numOfEntries > tmpNoDev)
         {
-            sprintf(tmp,"%s.%d.",tmp_buff,tmpNoDev);
+            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.%d.",tmp_buff,tmpNoDev);
             if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_REMOVE,tmp, NULL, hostIf_IntegerType);
 	    RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF,"[%s:%d] IARM_Bus_BroadcastEvent : 'IARM_BUS_TR69HOSTIFMGR_EVENT_REMOVE for \'%s\' object. \n", __FUNCTION__, __LINE__, tmp);
             tmpNoDev++;
         }
         while(numOfEntries < tmpNoDev)
         {
-            sprintf(tmp,"%s.",tmp_buff);
+            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.",tmp_buff);
             if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_ADD,tmp, NULL, hostIf_IntegerType);
 	    RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF,"[%s:%d] IARM_Bus_BroadcastEvent : Sending (%d) 'IARM_BUS_TR69HOSTIFMGR_EVENT_ADD' for \'%s\' object. \n", __FUNCTION__, __LINE__, tmpNoDev, tmp);
             tmpNoDev--;
@@ -522,7 +522,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreEnable(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreEnable");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreEnable");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
     memset(&msgData,0,sizeof(msgData));
@@ -531,7 +531,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreStatus(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreStatus");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreStatus");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -542,7 +542,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreVersion(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreVersion");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreVersion");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -553,7 +553,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreReceiverId(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreReceiverId");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreReceiverId");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -564,7 +564,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreSessionId(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreSessionId");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreSessionId");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -575,7 +575,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreSessionLastModTs(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreSessionLastModTs");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreSessionLastModTs");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -586,7 +586,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreSessionUptime(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreSessionUptime");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreSessionUptime");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -597,7 +597,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreLastURLAccessed(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreLastURLAccessed");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreLastURLAccessed");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -608,7 +608,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreMinCmdProcTime(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreMinCmdProcTime");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreMinCmdProcTime");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -619,7 +619,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreAvgCmdProcTime(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreAvgCmdProcTime");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreAvgCmdProcTime");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -630,7 +630,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreMaxCmdProcTime(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreMaxCmdProcTime");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreMaxCmdProcTime");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -641,7 +641,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreCommandCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreCommandCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreCommandCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -652,7 +652,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreErrorCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreErrorCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreErrorCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -663,7 +663,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotViewCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotViewCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotViewCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -674,7 +674,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotAppCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotAppCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotAppCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -685,7 +685,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotRectCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotRectCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotRectCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -696,7 +696,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotTxtCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotTxtCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotTxtCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -707,7 +707,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotHtmlTxtCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotHtmlTxtCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotHtmlTxtCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -718,7 +718,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotTxtIpCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotTxtIpCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotTxtIpCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -729,7 +729,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotFontCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotFontCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotFontCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -740,7 +740,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotVideoCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotVideoCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotVideoCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -751,7 +751,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotSoundCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotSoundCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotSoundCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -762,7 +762,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotStyleshtCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotStyleshtCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotStyleshtCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -773,7 +773,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotImgCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotImgCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotImgCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -784,7 +784,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotNineSliceImgCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotNineSliceImgCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotNineSliceImgCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -795,7 +795,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotFlashCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotFlashCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotFlashCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -806,7 +806,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreTotAnimCnt(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotAnimCnt");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreTotAnimCnt");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -817,7 +817,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreRefreshXreSession(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreRefreshXreSession");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreRefreshXreSession");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -828,7 +828,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreFlushLocalCache(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreFlushLocalCache");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreFlushLocalCache");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -839,7 +839,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreLogLevel(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreLogLevel");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreLogLevel");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -850,7 +850,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreGetTWPDiags(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreGetTWPDiags");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreGetTWPDiags");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -861,7 +861,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreChannelMapId(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreChannelMapId");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreChannelMapId");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -872,7 +872,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreControllerId(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreControllerId");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreControllerId");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -883,7 +883,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xrePlantId(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xrePlantId");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xrePlantId");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 
@@ -894,7 +894,7 @@ void XREClientReqHandler::checkForUpdates()
     get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_xreVodId(&msgData,&bChanged);
     if(bChanged)
     {
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreVodId");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.%s","xreVodId");
         if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,tmp_buff, msgData.paramValue, msgData.paramtype);
     }
 #if 0
@@ -908,7 +908,7 @@ void XREClientReqHandler::checkForUpdates()
         /* Get Number of Connections */
         get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_ConnectionTable_numberOfConnections(&msgData);
 
-        sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.numberOfConnections");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.numberOfConnections");
         connections = atoi (msgData.paramValue);
         mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED, tmp_buff, msgData.paramValue, msgData.paramtype);
 
@@ -916,7 +916,7 @@ void XREClientReqHandler::checkForUpdates()
         {
             memset(&msgData, 0, sizeof(&msgData));
             get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_ConnectionTable_xreAppId(&msgData, loopCnt);
-            sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreAppId", loopCnt);
+            snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreAppId", loopCnt);
             mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED, tmp_buff, msgData.paramValue, msgData.paramtype);
         }
 
@@ -924,7 +924,7 @@ void XREClientReqHandler::checkForUpdates()
         {
             memset(&msgData, 0, sizeof(&msgData));
             get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_ConnectionTable_xreConnURL(&msgData, loopCnt);
-            sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnURL", loopCnt);
+            snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnURL", loopCnt);
             mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED, tmp_buff, msgData.paramValue, msgData.paramtype);
         }
 
@@ -932,28 +932,28 @@ void XREClientReqHandler::checkForUpdates()
         {
             memset(&msgData, 0, sizeof(&msgData));
             get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_ConnectionTable_xreConnStatus(&msgData, loopCnt);
-            sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnStatus", loopCnt);
+            snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnStatus", loopCnt);
             mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED, tmp_buff, msgData.paramValue, msgData.paramtype);
         }
         for (loopCnt = 1; loopCnt <= connections; loopCnt++)
         {
             memset(&msgData, 0, sizeof(&msgData));
             get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_ConnectionTable_xreConnIfName(&msgData, loopCnt);
-            sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnIfName", loopCnt);
+            snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnIfName", loopCnt);
             mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED, tmp_buff, msgData.paramValue, msgData.paramtype);
         }
         for (loopCnt = 1; loopCnt <= connections; loopCnt++)
         {
             memset(&msgData, 0, sizeof(&msgData));
             get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_ConnectionTable_xreConnEstTs(&msgData, loopCnt);
-            sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnEstTs", loopCnt);
+            snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnEstTs", loopCnt);
             mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED, tmp_buff, msgData.paramValue, msgData.paramtype);
         }
         for (loopCnt = 1; loopCnt <= connections; loopCnt++)
         {
             memset(&msgData, 0, sizeof(&msgData));
             get_Device_X_COMCAST_COM_Xcalibur_Client_XRE_ConnectionTable_xreConnRetryAttempts(&msgData, loopCnt);
-            sprintf(tmp_buff,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnRetryAttempts", loopCnt);
+            snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.X_COMCAST-COM_Xcalibur.Client.XRE.ConnectionTable.%d.xreConnRetryAttempts", loopCnt);
             mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED, tmp_buff, msgData.paramValue, msgData.paramtype);
         }
     }
