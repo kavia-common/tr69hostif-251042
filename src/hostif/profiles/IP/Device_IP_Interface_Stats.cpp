@@ -246,7 +246,7 @@ int hostIf_IPInterfaceStats::handleGetMsg (const char* pSetting, HOSTIF_MsgData_
     return ret;
 }
 
-int hostIf_IPInterfaceStats::getSysClassNetStatistic (char* statistic, unsigned long* result)
+int hostIf_IPInterfaceStats::getSysClassNetStatistic (const char* statistic, unsigned long* result)
 {
     int ret = NOK;
     char filename[BUFF_LENGTH_64];

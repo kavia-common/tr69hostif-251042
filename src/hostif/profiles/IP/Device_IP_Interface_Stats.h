@@ -155,7 +155,7 @@ class hostIf_IPInterfaceStats {
     ~hostIf_IPInterfaceStats() {};
 
     void refreshInterfaceName ();
-    int getSysClassNetStatistic (char* statistic, unsigned long* result);
+    int getSysClassNetStatistic (const char* statistic, unsigned long* result);
 
     int backupBytesSent;
     int backupBytesReceived;
