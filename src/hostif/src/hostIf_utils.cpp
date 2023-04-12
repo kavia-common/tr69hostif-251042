@@ -401,10 +401,10 @@ bool get_GatewayConnStatus()
  * the specified environment variable's value if it is not NULL.
  * the specified default value otherwise.
  */
-char* getenvOrDefault (const char* name, char* defaultValue)
+char* getenvOrDefault (const char* name, const char* defaultValue)
 {
     char* value = getenv (name);
-    return value ? value : defaultValue;
+    return value ? value : (char*)defaultValue;
 }
 
 int read_command_output (char* cmd, char* resultBuff, int length)

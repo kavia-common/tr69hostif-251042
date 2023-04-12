@@ -1102,7 +1102,7 @@ int hostIf_IPv6Address::get_IPv6Address_Anycast (HOSTIF_MsgData_t *stMsgData,int
  * -2 if lifetime is forever
  * a non-negative value otherwise
  */
-bool hostIf_IPv6Address::get_ipv6address_lifetime (unsigned int instance, char* search_string, long int& lifetime)
+bool hostIf_IPv6Address::get_ipv6address_lifetime (unsigned int instance, const char* search_string, long int& lifetime)
 {
     LOG_ENTRY_EXIT;
 
@@ -1137,7 +1137,7 @@ bool hostIf_IPv6Address::get_ipv6address_lifetime (unsigned int instance, char* 
         str++;
 
     char strLifetime[BUFF_LENGTH_64];
-    int count = sscanf (str, "%s", strLifetime);
+    int count = sscanf (str, "%64s", strLifetime);
 
     if (strcmp (strLifetime, "forever") == 0)
     {

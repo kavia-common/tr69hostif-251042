@@ -167,7 +167,7 @@ class hostIf_IP {
 
     static IP stIPInstance;
 
-    static char* cmd_NumOfActivePorts;
+    static const char* cmd_NumOfActivePorts;
 
     static  GHashTable  *m_notifyHash;
 
