@@ -245,7 +245,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
         if (OK != getEthernetInterfaceName (ethInterfaceNum, ethernetInterfaceName))
             return 0;
 
-        sprintf(cmd,"cat /sys/class/net/%s/carrier", ethernetInterfaceName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/carrier", ethernetInterfaceName);
 
 #ifdef YOCTO_BUILD
         fp = v_secure_popen("r", "cat /sys/class/net/%s/carrier", ethernetInterfaceName);
@@ -281,7 +281,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
         if (OK != getEthernetInterfaceName (ethInterfaceNum, ethernetInterfaceName))
             return 0;
 
-        sprintf(cmd,"cat /sys/class/net/%s/carrier", ethernetInterfaceName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/carrier", ethernetInterfaceName);
 
 #ifdef YOCTO_BUILD
         fp = v_secure_popen("r", "cat /sys/class/net/%s/carrier", ethernetInterfaceName);
@@ -344,7 +344,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
         if (OK != getEthernetInterfaceName (ethInterfaceNum, ethernetInterfaceName))
             return 0;
 
-        sprintf(cmd,"cat /sys/class/net/%s/carrier", ethernetInterfaceName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/carrier", ethernetInterfaceName);
 #ifdef YOCTO_BUILD
         fp = v_secure_popen("r", "cat /sys/class/net/%s/carrier", ethernetInterfaceName);
 #else
@@ -377,7 +377,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
         if (OK != getEthernetInterfaceName (ethInterfaceNum, ethernetInterfaceName))
             return 0;
 
-        sprintf(cmd,"cat /sys/class/net/%s/address", ethernetInterfaceName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/address", ethernetInterfaceName);
 #ifdef YOCTO_BUILD
         fp = v_secure_popen("r", "cat /sys/class/net/%s/address", ethernetInterfaceName);
 #else
@@ -411,7 +411,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
         if (OK != getEthernetInterfaceName (ethInterfaceNum, ethernetInterfaceName))
             return 0;
 
-        sprintf(cmd,"cat /sys/class/net/%s/speed", ethernetInterfaceName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/speed", ethernetInterfaceName);
 #ifdef YOCTO_BUILD
         fp = v_secure_popen("r", "cat /sys/class/net/%s/speed", ethernetInterfaceName);
 #else
@@ -443,7 +443,7 @@ static int get_Device_Ethernet_Interface_Fields(unsigned int ethInterfaceNum,EEt
         if (OK != getEthernetInterfaceName (ethInterfaceNum, ethernetInterfaceName))
             return 0;
 
-        sprintf(cmd,"cat /sys/class/net/%s/duplex", ethernetInterfaceName);
+        snprintf(cmd,BUFF_LENGTH,"cat /sys/class/net/%s/duplex", ethernetInterfaceName);
 #ifdef YOCTO_BUILD
         fp = v_secure_popen("r", "cat /sys/class/net/%s/duplex", ethernetInterfaceName);
 #else

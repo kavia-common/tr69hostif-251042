@@ -490,7 +490,7 @@ static XMLNode* getList(XMLNode *pParent,char *paramName,char* currentParam,char
                 if( status && !isReccursiveCall) 
 		{
 			//TO DO: Since currentParam size is not predictable using strcpy
-			strcpy(currentParam, paramName);
+			strncpy(currentParam, paramName, sizeof(currentParam)-1);
 		}
                 // Append if current attribute contains {i} to current param
                 appendNextObject(currentParam, pAttrib->Value());
@@ -543,7 +543,7 @@ static XMLNode* getList(XMLNode *pParent,char *paramName,char* currentParam,char
                             replaceWithInstanceNumber(currentParam,i);
                             sChild = getList(pChild,tparaName,currentParam,ptrParamList,pParamDataTypeList,paramCount);
                             //TO DO:Since curretParam size is not predictable using strcpy
-			    strcpy(currentParam+len, INSTANCE_NUMBER_INDICATOR);
+			    strncpy(currentParam+len, INSTANCE_NUMBER_INDICATOR, sizeof(currentParam)-len);
 			    i++;
                         }
                         pChild = sChild;
@@ -854,7 +854,7 @@ int getParamInfoFromDataModel(void *dbhandle,const char *paramName, DataModelPar
             if(splitParam[found+numOfDigits] == '.' && splitParam[found-1] == '.')
             {
                 splitParam[found]='\0';
-                strcat(splitParam,"{i}");
+                strncat(splitParam,"{i}",MAX_PARAMETER_LENGTH-1);
                 strncat(splitParam,str.substr(found+numOfDigits).data(),MAX_PARAMETER_LENGTH-1);
                 splitParam[MAX_PARAMETER_LENGTH-1]='\0';
 
@@ -873,7 +873,7 @@ int getParamInfoFromDataModel(void *dbhandle,const char *paramName, DataModelPar
                 if(found != std::string::npos)
                 {
                     splitParam[found+first_num]='\0';
-                    strcat(splitParam,".{i}");
+                    strncat(splitParam,".{i}", MAX_PARAMETER_LENGTH-1);
                     strncat(splitParam,str.substr(found+1).data(),MAX_PARAMETER_LENGTH-1);
                     splitParam[MAX_PARAMETER_LENGTH-1]='\0';
                     //Check for parameter match with second {i}

@@ -424,16 +424,16 @@ void EthernetClientReqHandler::checkForUpdates()
     {
         int tmpNoDev = get_int(msgData.paramValue);
         char tmp[TR69HOSTIFMGR_MAX_PARAM_LEN] = "";
-        sprintf(tmp_buff,"Device.Ethernet.Interface");
+        snprintf(tmp_buff,TR69HOSTIFMGR_MAX_PARAM_LEN,"Device.Ethernet.Interface");
         while(curNumOfDevices[index] > tmpNoDev)
         {
-            sprintf(tmp,"%s.%d.",tmp_buff,tmpNoDev);
+            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.%d.",tmp_buff,tmpNoDev);
             if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_REMOVE,tmp, NULL, hostIf_IntegerType);
             tmpNoDev++;
         }
         while(curNumOfDevices[index] < tmpNoDev)
         {
-            sprintf(tmp,"%s.",tmp_buff);
+            snprintf(tmp,TR69HOSTIFMGR_MAX_PARAM_LEN,"%s.",tmp_buff);
             if(mUpdateCallback) mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_ADD,tmp, NULL, hostIf_IntegerType);
             tmpNoDev--;
         }

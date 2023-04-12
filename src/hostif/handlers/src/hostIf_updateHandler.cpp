@@ -223,7 +223,7 @@ void sendAddRemoveEvents (updateCallback callbackFn, int newValue, int& savedVal
 
     while (savedValue > newValue)
     {
-        sprintf (instancePath, "%s%d.", objectPath, savedValue);
+        snprintf (instancePath,TR69HOSTIFMGR_MAX_PARAM_LEN, "%s%d.", objectPath, savedValue);
         RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s] IARM_BUS_TR69HOSTIFMGR_EVENT_REMOVE %s\n", __FUNCTION__, instancePath);
         callbackFn (IARM_BUS_TR69HOSTIFMGR_EVENT_REMOVE, instancePath, NULL, hostIf_IntegerType);
         savedValue--;

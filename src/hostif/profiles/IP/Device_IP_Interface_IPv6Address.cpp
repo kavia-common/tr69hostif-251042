@@ -1024,7 +1024,7 @@ int hostIf_IPv6Address::get_IPv6Address_Prefix (HOSTIF_MsgData_t *stMsgData,int 
     {
         RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"hostIf_IPv6Address : matchComponent error  \n");
     }  //CID:31038 - Checked return
-    sprintf ((char*) positionAfterInstanceNumber, "%s%d.", "IPv6Prefix.", subInstanceNo);
+    snprintf ((char*) positionAfterInstanceNumber,strlen((char*) positionAfterInstanceNumber), "%s%d.", "IPv6Prefix.", subInstanceNo);
 
     RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s,%d] pathnameOfRowInIPv6PrefixTable = %s",
             __FUNCTION__, __LINE__, pathnameOfRowInIPv6PrefixTable);

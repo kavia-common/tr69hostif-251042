@@ -233,7 +233,7 @@ int hostIf_Time::get_Device_Time_CurrentLocalTime(HOSTIF_MsgData_t *stMsgData, b
 
     strftime(buffer,_BUF_LEN_64-1,  "%Y-%m-%dT%H:%M:%S", timeinfo);
     strftime(timeZoneTmp, sizeof(timeZoneTmp),  "%z", timeinfo);
-    sprintf(buffer + strlen(buffer), ".%0.6d%s", timeinfo->tm_sec, timeZoneTmp);
+    snprintf(buffer + strlen(buffer),(sizeof(buffer) - strlen(buffer)), ".%0.6d%s", timeinfo->tm_sec, timeZoneTmp);
 
     if(bCalledCurrentLocalTime && pChanged && strncmp(buffer, backupCurrentLocalTime, _BUF_LEN_64 ))
     {

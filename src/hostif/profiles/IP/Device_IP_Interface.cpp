@@ -67,12 +67,12 @@ int hostIf_IPInterface::set_Interface_Enable (int value)
     char cmd[BUFF_LENGTH] = { 0 };
     if (FALSE == value)
     {
-        sprintf (cmd, "ifconfig %s down", nameOfInterface);
+        snprintf (cmd,BUFF_LENGTH, "ifconfig %s down", nameOfInterface);
         //RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"%s(): interfaceName = %s Disabled\n",__FUNCTION__, nameOfInterface);
     }
     else if (TRUE == value)
     {
-        sprintf (cmd, "ifconfig %s up", nameOfInterface);
+        snprintf (cmd,BUFF_LENGTH, "ifconfig %s up", nameOfInterface);
         //RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"%s(): interfaceName = %s Enabled\n",__FUNCTION__, nameOfInterface);
     }
 

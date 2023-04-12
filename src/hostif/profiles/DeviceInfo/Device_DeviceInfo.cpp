@@ -1990,12 +1990,12 @@ int hostIf_DeviceInfo::get_xOpsDMLogsUploadStatus(HOSTIF_MsgData_t *stMsgData)
     }
     else if ((logUpfile = fopen (CURRENT_LOG_UPLOAD_STATUS, "r")) == NULL)
     {
-        sprintf (curLogUploadStatus, "Unknown: Failed to open file '%s' due to \'%s\'.", CURRENT_LOG_UPLOAD_STATUS, strerror (errno));
+        snprintf (curLogUploadStatus,n, "Unknown: Failed to open file '%s' due to \'%s\'.", CURRENT_LOG_UPLOAD_STATUS, strerror (errno));
         RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] curLogUploadStatus = %s\n", __FUNCTION__, curLogUploadStatus);
     }
     else if (-1 == getline (&curLogUploadStatus, &n, logUpfile))
     {
-        sprintf (curLogUploadStatus, "Unknown: Failed to read file '%s'.", CURRENT_LOG_UPLOAD_STATUS);
+        snprintf (curLogUploadStatus,n, "Unknown: Failed to read file '%s'.", CURRENT_LOG_UPLOAD_STATUS);
         RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] curLogUploadStatus = %s\n", __FUNCTION__, curLogUploadStatus);
         fclose (logUpfile);
     }
@@ -3810,7 +3810,7 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFCRoamTrigger(HOSTIF_MsgData_t *stMsgD
     //if(stMsgData->paramtype)
     {
         char execBuf[100] = {'\0'};
-        sprintf(execBuf, "wl roam_trigger %s &", stMsgData->paramValue);
+        snprintf(execBuf, 100,"wl roam_trigger %s &", stMsgData->paramValue);
 #ifdef YOCTO_BUILD
         v_secure_system("wl roam_trigger %s &", stMsgData->paramValue);
 #else
@@ -4015,7 +4015,7 @@ int get_ParamValue_From_TR69Agent(HOSTIF_MsgData_t * stMsgData)
     int ret = OK;
     FILE *fp;
     char cmd[400] = {'\0'};
-    sprintf(cmd, "%s %s %s", "/usr/local/tr69agent/host-if -H 127.0.0.1 -p 56981 -g", stMsgData->paramName, "| grep -i Value | cut -d \":\" -f2");
+    snprintf(cmd, 400, "%s %s %s","/usr/local/tr69agent/host-if -H 127.0.0.1 -p 56981 -g", stMsgData->paramName, "| grep -i Value | cut -d \":\" -f2");
 
     char result[50] = {'\0'};
     char buf[50] = {'\0'};
@@ -4037,7 +4037,7 @@ int get_ParamValue_From_TR69Agent(HOSTIF_MsgData_t * stMsgData)
 
     if(fgets(buf,50,fp) != NULL)
     {
-        sscanf(buf,"%s", result);
+        sscanf(buf,"%49s", result);
     }
 
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"[%s] result %s buf %s Reset. \n",__FUNCTION__, result, buf);
@@ -4203,7 +4203,7 @@ int hostIf_DeviceInfo::set_xFirmwareDownloadNow(HOSTIF_MsgData_t *stMsgData)
                     (!m_xFirmwareDownloadURL.empty()) && (!m_xFirmwareToDownload.empty())) {
 
                 char cmd[200] = {'\0'};
-                sprintf(cmd, "%s %s %s %s %d %d &",userTriggerDwScr, m_xFirmwareDownloadProtocol.c_str(), m_xFirmwareDownloadURL.c_str(), m_xFirmwareToDownload.c_str(), m_xFirmwareDownloadUseCodebig, m_xFirmwareDownloadDeferReboot);
+                snprintf(cmd, 200,"%s %s %s %s %d %d &",userTriggerDwScr, m_xFirmwareDownloadProtocol.c_str(), m_xFirmwareDownloadURL.c_str(), m_xFirmwareToDownload.c_str(), m_xFirmwareDownloadUseCodebig, m_xFirmwareDownloadDeferReboot);
 
 #ifdef YOCTO_BUILD
                 ret = v_secure_system("%s %s %s %s %d %d &",userTriggerDwScr, m_xFirmwareDownloadProtocol.c_str(), m_xFirmwareDownloadURL.c_str(), m_xFirmwareToDownload.c_str(), m_xFirmwareDownloadUseCodebig, m_xFirmwareDownloadDeferReboot);
