@@ -3639,7 +3639,7 @@ int hostIf_DeviceInfo::get_xRDKCentralComRFCAccountId(HOSTIF_MsgData_t *stMsgDat
                 {
                     cJSON *accountIdObj = cJSON_GetObjectItem(jsonObj, "serviceAccountId");
 
-                    if (accountIdObj && accountIdObj->type == cJSON_String && accountIdObj->valuestring && strlen(accountIdObj->valuestring) > 0)
+                    if (accountIdObj && accountIdObj->type == cJSON_String && accountIdObj->valuestring)
                     {
                         RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "Found serviceAccountId value = %s\n", accountIdObj->valuestring);
                         putValue(stMsgData, accountIdObj->valuestring);
