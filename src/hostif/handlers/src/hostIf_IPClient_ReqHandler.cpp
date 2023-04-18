@@ -525,8 +525,6 @@ void IPClientReqHandler::checkForUpdates()
         bool  bChanged;
         const char *pSetting;
         int instanceNumber;
-        const char *positionAfterSubInstanceNumber = 0;
-        const char *positionAfterInstanceNumber = 0;
         int subInstanceNumber;
 
         g_hash_table_iter_init (&notifyHashIterator, notifyhash);
@@ -951,93 +949,6 @@ void IPClientReqHandler::checkForUpdates()
                             }
                         }
 
-                    }
-                    else if((positionAfterInstanceNumber != NULL) && (matchComponent(positionAfterInstanceNumber, "IPv4Address", &positionAfterSubInstanceNumber, subInstanceNumber)))  //CID:80424 - Forward Null
-                    {
-                        hostIf_IPv4Address *pIfaceIPv4 = hostIf_IPv4Address::getInstance(instanceNumber);
-                        if(pIfaceIPv4)
-                        {
-                            if(strcasecmp(pSetting,"Enable") == 0)
-                            {
-                                memset(&msgData,0,sizeof(msgData));
-                                bChanged =  false;
-                                pIfaceIPv4->get_IPv4Address_Enable(&msgData,subInstanceNumber,&bChanged);
-                                if(bChanged)
-                                {
-                                    if(mUpdateCallback && (*isNotifyEnabled == 1))
-                                    {
-                                        mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,(const char*)paramName, msgData.paramValue, msgData.paramtype);
-                                    }
-                                }
-                                else if(strcasecmp(pSetting,"Status") == 0)
-                                {
-                                    memset(&msgData,0,sizeof(msgData));
-                                    bChanged =  false;
-                                    pIfaceIPv4->get_IPv4Address_Status(&msgData,subInstanceNumber,&bChanged);
-                                    if(bChanged)
-                                    {
-                                        if(mUpdateCallback && (*isNotifyEnabled == 1))
-                                        {
-                                            mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,(const char*)paramName, msgData.paramValue, msgData.paramtype);
-                                        }
-                                    }
-                                }
-                                else if(strcasecmp(pSetting,"Alias") == 0)
-                                {
-                                    memset(&msgData,0,sizeof(msgData));
-                                    bChanged =  false;
-                                    pIfaceIPv4->get_IPv4Address_Alias(&msgData,subInstanceNumber,&bChanged);
-                                    if(bChanged)
-                                    {
-                                        if(mUpdateCallback && (*isNotifyEnabled == 1))
-                                        {
-                                            mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,(const char*)paramName, msgData.paramValue, msgData.paramtype);
-                                        }
-                                    }
-                                }
-                                else if(strcasecmp(pSetting,"SubnetMask") == 0)
-                                {
-                                    memset(&msgData,0,sizeof(msgData));
-                                    bChanged =  false;
-                                    pIfaceIPv4->get_IPv4Address_SubnetMask(&msgData,subInstanceNumber,&bChanged);
-                                    if(bChanged)
-                                    {
-                                        if(mUpdateCallback && (*isNotifyEnabled == 1))
-                                        {
-                                            mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,(const char*)paramName, msgData.paramValue, msgData.paramtype);
-                                        }
-                                    }
-                                }
-                                else if(strcasecmp(pSetting,"AddressingType") == 0)
-                                {
-                                    memset(&msgData,0,sizeof(msgData));
-                                    bChanged =  false;
-                                    pIfaceIPv4->get_IPv4Address_AddressingType(&msgData,subInstanceNumber,&bChanged);
-                                    if(bChanged)
-                                    {
-                                        if(mUpdateCallback && (*isNotifyEnabled == 1))
-                                        {
-                                            mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,(const char*)paramName, msgData.paramValue, msgData.paramtype);
-                                        }
-                                    }
-                                }
-                                else if(strcasecmp(pSetting,"IPAddress") == 0)
-                                {
-                                    memset(&msgData,0,sizeof(msgData));
-                                    bChanged =  false;
-                                    pIfaceIPv4->get_IPv4Address_IPAddress(&msgData,subInstanceNumber,&bChanged);
-                                    if(bChanged)
-                                    {
-                                        if(mUpdateCallback && (*isNotifyEnabled == 1))
-                                        {
-                                            mUpdateCallback(IARM_BUS_TR69HOSTIFMGR_EVENT_VALUECHANGED,(const char*)paramName, msgData.paramValue, msgData.paramtype);
-                                        }
-                                    }
-                                }
-
-                            }
-
-                        }
                     }
                     memset(&msgData,0,sizeof(msgData));
                     if(pIface->get_Interface_IPv4AddressNumberOfEntries(&msgData) == OK)

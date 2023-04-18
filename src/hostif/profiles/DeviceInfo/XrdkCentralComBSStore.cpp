@@ -327,9 +327,9 @@ bool XBSStore::setRawValue(const string &key, const string &value, HostIf_Source
     RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, " %s: m_initialUpdate=%d\n", __FUNCTION__, m_initialUpdate);
     std::string outputDir="/opt/secure/RFC";
     struct stat st;
-    if(stat(outputDir.c_str(),&st) != 0)  //creating RFC directory if doesn't exist
+    if(mkdir(outputDir.c_str(), S_IRWXU | S_IRWXG | S_IRWXO) != 0)  //creating RFC directory if doesn't exist
     {
-	 mkdir(outputDir.c_str(), S_IRWXU | S_IRWXG | S_IRWXO);
+        RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, " %s: File already exists\n", __FUNCTION__);
     }
     if(m_initialUpdate)
     {

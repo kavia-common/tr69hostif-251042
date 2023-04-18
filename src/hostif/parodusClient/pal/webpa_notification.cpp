@@ -77,7 +77,7 @@ char * getNotifySource()
         char *getParamList[1];
         getParamList[0]= (char*) calloc(1,MAX_PARAMETER_LENGTH);
         strncpy(getParamList[0],DEVICE_ESTB_MAC_PARAM,MAX_PARAMETER_LENGTH);
-        param_t **parametervalArr = (param_t **) malloc(sizeof(param_t **));
+        param_t **parametervalArr = (param_t **) malloc(sizeof(param_t *));
         if(parametervalArr)
         {
             *parametervalArr = NULL; //CID:44089 - Reverse_inull

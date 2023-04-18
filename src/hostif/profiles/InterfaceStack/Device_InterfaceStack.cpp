@@ -785,7 +785,6 @@ void hostif_InterfaceStack::addBridgeUnmanagedLayerInfo(InterfaceStackMap_t &lay
 int hostif_InterfaceStack::buildBridgeTableLayerInfo(InterfaceStackMap_t &layerInfo)
 {
     int rc = OK;
-    GList *bridgeList = NULL;
     GList *elem = NULL;
     int bridgeNum = 1;
 
@@ -838,9 +837,6 @@ int hostif_InterfaceStack::buildBridgeTableLayerInfo(InterfaceStackMap_t &layerI
             }
         }
     }
-
-    if(bridgeList)
-        g_list_free(bridgeList);
 
     return(rc);
 }

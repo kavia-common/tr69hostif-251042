@@ -249,7 +249,7 @@ static bool validateParamValue(const string &paramValue, HostIf_ParamType_t data
 
 static void getHostIfParamStFromRequest(REQ_TYPE reqType, param_t *param, HOSTIF_MsgData_t *hostIfParam)
 {
-    strncpy(hostIfParam->paramName, param->name, strlen(param->name));
+    strncpy(hostIfParam->paramName, param->name, TR69HOSTIFMGR_MAX_PARAM_LEN -1);
     hostIfParam->paramName[strlen(param->name)] = '\0';
 
     RDK_LOG(RDK_LOG_TRACE1,LOG_TR69HOSTIF,"Entering %s\n", __FUNCTION__);
@@ -616,6 +616,8 @@ res_struct* handleRequest(const char* pcCallerID, req_struct *reqSt)
                         }
                     }
                     respSt->u.getRes->params[paramIndex] = childParams;
+                    free(childParamDataTypes);
+                    free(childParamNames);
                 }
                 else
                 {

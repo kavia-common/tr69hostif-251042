@@ -308,7 +308,7 @@ static WDMP_STATUS GetParamInfo (const char *pParameterName, param_t ***paramete
     void *dataBaseHandle = NULL;
     DB_STATUS dbRet = DB_FAILURE;
     HOSTIF_MsgData_t Param = { 0 };
-    WDMP_STATUS ret = WDMP_FAILURE;
+    WDMP_STATUS ret = WDMP_SUCCESS;
 
     // Memset to 0
     memset(&Param, '\0', sizeof(HOSTIF_MsgData_t));
@@ -412,7 +412,6 @@ static WDMP_STATUS GetParamInfo (const char *pParameterName, param_t ***paramete
                 free(getParamList);
                 free(ParamDataTypeList);
                 *paramCountPtr = successWcCnt;
-                ret = WDMP_SUCCESS;
             }
             else
             {

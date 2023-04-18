@@ -402,13 +402,14 @@ static void connect_parodus()
 
             const char* webpa_start_tm_file = "/tmp/webpa/start_time";
 
-            if(access(webpa_start_tm_file, F_OK) !=0)
-            {
-                FILE *fp = fopen(webpa_start_tm_file, "w");
-                if (fp != NULL) {
-                    fprintf(fp,"%ld", time(NULL));
-                    fclose(fp);
-                }
+
+            FILE *fp = fopen(webpa_start_tm_file, "w");
+            if (fp != NULL) {
+                fprintf(fp,"%ld", time(NULL));
+                fclose(fp);
+            }
+            else{
+                RDK_LOG(RDK_LOG_INFO,LOG_PARODUS_IF,"File %s failed to open\n", webpa_start_tm_file);
             }
             break;
         }

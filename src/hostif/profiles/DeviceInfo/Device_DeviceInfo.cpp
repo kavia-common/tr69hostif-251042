@@ -1802,7 +1802,6 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_X_RDKCENTRAL_COM_BootStatus (HOSTIF
 
     int mocaStatus = NOK;
     bool check_AcsConnStatus = false;
-    bool check_GatewayConnStatus = false;
     bool check_XreConnStatus = false;
     char statusStr[TR69HOSTIFMGR_MAX_PARAM_LEN] = {'\0'};
     errno_t rc = -1;
@@ -1833,22 +1832,6 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_X_RDKCENTRAL_COM_BootStatus (HOSTIF
      *  4. Connection successful
      *  5. Acquiring IP Address from Gateway(Not valid)
      */
-
-    if(check_GatewayConnStatus)
-    {
-
-        if(get_GatewayConnStatus() == true)
-        {
-            memset(statusStr, '\0', TR69HOSTIFMGR_MAX_PARAM_LEN);
-            rc=strcpy_s(statusStr,sizeof(statusStr), "Connection successful");
-            if(rc!=EOK)
-            {
-                ERR_CHK(rc);
-            }
-            check_AcsConnStatus = true;
-        }
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s] BootStatus: %s GatewayConnStatuss: %d\n", __FILE__, __FUNCTION__, statusStr, get_GatewayConnStatus());
-    }
 
 
     /*
