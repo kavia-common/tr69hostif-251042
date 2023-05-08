@@ -1674,7 +1674,7 @@ int hostIf_DeviceInfoRdk_xBT::setLimitBeaconDetection (HOSTIF_MsgData_t *stMsgDa
 
     try {
 
-        if(stMsgData->paramValue != NULL) {
+        if(stMsgData && strlen(stMsgData->paramValue) != 0) {
             unsigned char isLimited = 0;
 
             RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF,"[%s:%d]xBlueTooth: Received Set value : %s for LimitBeaconDetection\r\n",

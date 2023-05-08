@@ -315,7 +315,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_SerialNumber(HOSTIF_MsgData_t * stM
     {
         try
         {
-            if(param.buffer && param.bufLen)
+            if(strlen(param.buffer) != 0 && param.bufLen != 0)
             {
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
@@ -833,7 +833,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_HardwareVersion(HOSTIF_MsgData_t * 
     {
         try
         {
-            if(param.buffer && param.bufLen) {
+            if(strlen(param.buffer) != 0 && param.bufLen != 0) {
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
@@ -917,7 +917,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_AdditionalSoftwareVersion(HOSTIF_Ms
     {
         try
         {
-            if(param.buffer && param.bufLen) {
+            if(strlen(param.buffer) != 0 && param.bufLen != 0) {
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 if(bCalledAdditionalSoftwareVersion && pChanged && strncmp(stMsgData->paramValue,backupAdditionalSoftwareVersion,_BUF_LEN_16 ))
@@ -977,7 +977,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_ProvisioningCode(HOSTIF_MsgData_t *
     {
         try
         {
-            if(param.buffer && param.bufLen)
+            if(strlen(param.buffer) != 0 && param.bufLen != 0)
             {
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
@@ -2757,19 +2757,26 @@ int hostIf_DeviceInfo::findLocalPortAvailable()
         address.sin_addr.s_addr = inet_addr("127.0.0.1");
         address.sin_port = htons(port);
 
-        sockfd = socket(AF_INET, SOCK_STREAM, 0);
+        sockfd = socket(AF_INET, SOCK_STREAM, 0);        
 
-        status = connect(sockfd, (struct sockaddr *)&address, sizeof(address));
+        if(sockfd >= 0){
+            status = connect(sockfd, (struct sockaddr *)&address, sizeof(address));
 
-        if (status<0)
-        {
-            RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Port %d is available.\n", __FUNCTION__, port);
+            if (status<0)
+            {
+                RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Port %d is available.\n", __FUNCTION__, port);
+                close(sockfd);
+                return port;
+            }
+
+            RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Port %d is in use.\n", __FUNCTION__, port);
             close(sockfd);
-            return port;
+            
         }
-
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Port %d is in use.\n", __FUNCTION__, port);
-        close(sockfd);
+        else{
+            RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%d] Socket failed with  \'%s\'..\n", __FUNCTION__, __LINE__, strerror (errno) );
+            close(sockfd);
+        }
         port++;
     }
     return -1;
@@ -3276,7 +3283,7 @@ int hostIf_DeviceInfo::set_xRDKCentralComApparmorBlocklist(HOSTIF_MsgData_t *stM
     char *sp = NULL;
     char tmp[128] = {0};
     int ret=NOK;
-    if( (!stMsgData) || (!stMsgData->paramValue) ) {
+    if( (!stMsgData) || strlen(stMsgData->paramValue) == 0 ) {
         RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"Invalid argument\n");
         return ret;
     }
@@ -4314,7 +4321,7 @@ string hostIf_DeviceInfo::getStbMacIf_fr_devProperties()
         char *stbMacIf = getenvOrDefault ((const char*)"DEFAULT_ESTB_INTERFACE", (char*)"");
 
         int fd = socket(PF_INET, SOCK_DGRAM, IPPROTO_IP);
-        if(fd > 0) {
+        if(fd >= 0) {
             strncpy(ifr.ifr_name, stbMacIf,IFNAMSIZ-1);
             if (0 == ioctl(fd, SIOCGIFHWADDR, &ifr)) {
                 unsigned char *mac = NULL;
@@ -4336,7 +4343,6 @@ string hostIf_DeviceInfo::getStbMacIf_fr_devProperties()
         else
         {
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%d] Socket failed with  \'%s\'..\n", __FUNCTION__, __LINE__, strerror (errno) );
-            close (fd);
         }
     } catch (const std::exception &e) {
         RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"[%s()]Exception caught %s\n", __FUNCTION__, e.what());
@@ -4919,7 +4925,7 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t *
   
     RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF, "[%s] Entering..\n", __FUNCTION__ );
 
-    if( (!stMsgData->paramValue) || (strlen(stMsgData->paramValue) == 0 )) {
+    if((!stMsgData) || strlen(stMsgData->paramValue) == 0 ) {
         RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Invalid parameter value\n", __FUNCTION__);
         return NOK;
     }

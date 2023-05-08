@@ -90,7 +90,7 @@ int XRdkCentralT2::handleSetMsg(HOSTIF_MsgData_t *stMsgData)
 
     RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s:%s] Found string as %s.\n", __FUNCTION__, __FILE__, stMsgData->paramName);
     if(strcasecmp(stMsgData->paramName, "Device.X_RDKCENTRAL-COM_T2.ReportProfiles") == 0) {
-        if(stMsgData->paramValue) {
+        if(strlen(stMsgData->paramValue) != 0 ) {
             if (stMsgData->isLengthyParam && NULL != stMsgData->paramValueLong) {
                 char* paramValueGetVal = NULL;
                 RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s:%s] Assigning long value to rbus%s.\n", __FUNCTION__, __FILE__, stMsgData->paramValueLong);
@@ -118,7 +118,7 @@ int XRdkCentralT2::handleSetMsg(HOSTIF_MsgData_t *stMsgData)
 
     }
     else if(strcasecmp(stMsgData->paramName, "Device.X_RDKCENTRAL-COM_T2.ReportProfilesMsgPack") == 0) {
-        if(stMsgData->paramValue) {
+        if(strlen(stMsgData->paramValue) != 0 ) {
             RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "[%s:%s] Found parameter value as %s.\n", __FUNCTION__, __FILE__, stMsgData->paramValue);
             setRbusStringParam("Device.X_RDKCENTRAL-COM_T2.ReportProfilesMsgPack", stMsgData->paramValue);
         }

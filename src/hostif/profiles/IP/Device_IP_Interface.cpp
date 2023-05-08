@@ -922,7 +922,7 @@ int hostIf_IPInterface::getMTU (char* nameOfInterface)
 	    ERR_CHK(rc);
     }
     int fd = socket (PF_INET, SOCK_DGRAM, IPPROTO_IP);
-    if(fd > 0)
+    if(fd >= 0)
     {
         ioctl (fd, SIOCGIFMTU, &ifr);
         close (fd);
@@ -930,7 +930,6 @@ int hostIf_IPInterface::getMTU (char* nameOfInterface)
     else
     {
         RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "%s(): fd: %d, Failed due to [\'%s\' (%d)] \n", __FUNCTION__,fd, strerror(errno), errno);  //CID:18626 - NEGATIVE RETURNS
-        close (fd);
     }
     return ifr.ifr_mtu;
 }
