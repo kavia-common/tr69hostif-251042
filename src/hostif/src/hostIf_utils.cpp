@@ -557,8 +557,12 @@ unsigned long get_device_manageble_time()
         if(epoch_time || counter++ >=5 )
             break;
         if ((fptr = fopen(webpa_start_tm_file, "r")) != NULL) {
-            fscanf(fptr,"%ld", &epoch_time);
-            RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"Device Manageble Time =%ld\n", epoch_time);
+            if(!fscanf(fptr,"%ld", &epoch_time)){
+                RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF,"Error getting epoch time\n");
+            }
+            else{
+                RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF,"Device Manageble Time =%ld\n", epoch_time);
+            }
             fclose(fptr);
         }
         if(epoch_time == 0)
