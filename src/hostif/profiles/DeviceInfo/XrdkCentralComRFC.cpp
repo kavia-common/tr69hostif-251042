@@ -121,7 +121,7 @@ bool XRFCStorage::init()
     m_storageFile = file.value(TR181_RFC_STORE_KEY);
 
     if (m_storageFile.empty()) {
-        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF, "Looks like %s doesn't contain the key %s\n", __FUNCTION__, __LINE__, RFC_PROPERTIES_FILE, TR181_RFC_STORE_KEY);
+        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF, "[%s] [%s] Looks like %s doesn't contain the key %s\n", __FUNCTION__, __LINE__, RFC_PROPERTIES_FILE, TR181_RFC_STORE_KEY);
         return false;
     }
 

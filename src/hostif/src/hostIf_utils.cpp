@@ -525,7 +525,7 @@ unsigned long get_system_manageble_ntp_time()
     size_t len = 0;
 
     if((getline(&line, &len, fp)) != -1) {
-        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Date : \"%s\".\n", line);
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Date : \"%s\".\n",__FUNCTION__, line);
     }
 
     fclose(fp);

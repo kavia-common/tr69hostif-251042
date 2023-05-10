@@ -4426,7 +4426,7 @@ int hostIf_DeviceInfo::get_xOpsRPC_Profile(HOSTIF_MsgData_t * stMsgData)
     else
     {
         stMsgData->faultCode = fcInvalidParameterName;
-        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Invalid Parameter Name\n", __FUNCTION__, stMsgData->paramName);
+        RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Invalid Parameter Name: %s\n", __FUNCTION__, stMsgData->paramName);
     }
     return ret;
 }

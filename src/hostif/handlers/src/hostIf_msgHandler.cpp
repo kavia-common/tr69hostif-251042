@@ -132,7 +132,7 @@ int hostIf_SetAttributesMsgHandler(HOSTIF_MsgData_t *stMsgData)
     msgHandler *pMsgHandler = HostIf_GetMgr(stMsgData);
     if (NULL != pMsgHandler)
     {
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"Valid Handler for %s", __FUNCTION__, __FILE__,stMsgData->paramName);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s] Valid Handler for %s", __FUNCTION__, __FILE__,stMsgData->paramName);
     }
     if(pMsgHandler)
         ret = pMsgHandler->handleSetAttributesMsg(stMsgData);
@@ -340,7 +340,7 @@ msgHandler* HostIf_GetMgr(HOSTIF_MsgData_t *stMsgHandlerData)
         {
             gpointer item_ptr = g_hash_table_lookup(paramMgrhash, (char *)keys->data);
             if(item_ptr == NULL) {
-                RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Not able to find proper manager for param %s.\n",pParam);
+                RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Not able to find proper manager for param %s.\n", __FUNCTION__, pParam);
             }
             else
             {

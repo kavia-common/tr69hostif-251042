@@ -990,7 +990,7 @@ int hostIf_STBServiceAudioInterface::getX_COMCAST_COM_AudioCompression(HOSTIF_Ms
         put_int(stMsgData->paramValue, compression);
         stMsgData->paramtype = hostIf_UnsignedIntType;
         stMsgData->paramLen = sizeof(unsigned int);
-        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] \n",__FUNCTION__, stMsgData->paramValue);
+        RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Value: %s\n",__FUNCTION__, stMsgData->paramValue);
         if(bCalledAudioCompression && pChanged && (backupAudioCompression != get_int(stMsgData->paramValue)))
         {
             *pChanged = true;

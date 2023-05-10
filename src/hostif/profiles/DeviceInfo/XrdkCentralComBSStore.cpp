@@ -501,7 +501,7 @@ faultCode_t  XBSStore::overrideValue(HOSTIF_MsgData_t *stMsgData)
     }
     else
     {
-        RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "Bootstrap override rules not met: [requestor=%d]\n");
+        RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "Bootstrap override rules not met: [requestor=%d]\n", stMsgData->requestor);
         mtx.unlock();
         return fcInternalError;
     }

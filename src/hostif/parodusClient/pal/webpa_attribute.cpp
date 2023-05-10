@@ -205,7 +205,7 @@ static WAL_STATUS setParamAttributes(const char *pParameterName, const AttrVal *
         if(!strcmp(pParameterName,g_notifyParamList[i]))
         {
             found = 1;
-            RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"[%s:%s:%d] Inside setParamAttributes, Param Found in Glist \n", __FILE__, __FUNCTION__, __LINE__,pParameterName);
+            RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"[%s:%s:%d] Inside setParamAttributes, Param Found in Glist: %s \n", __FILE__, __FUNCTION__, __LINE__,pParameterName);
             break;
         }
     }

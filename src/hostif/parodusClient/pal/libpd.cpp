@@ -157,7 +157,7 @@ static void parodus_receive_wait()
             pthread_mutex_lock(&parodus_lock);
             if(0 != pthread_cond_timedwait(&parodus_cond, &parodus_lock,&currTime ))
             {
-                RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"parodus_receive_wait()::%s:%d wait for key acquisition timed out");  //CID:119759 - checked return
+                RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"parodus_receive_wait(): wait for key acquisition timed out");  //CID:119759 - checked return
             }
             pthread_mutex_unlock(&parodus_lock);
             continue;
