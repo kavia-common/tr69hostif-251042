@@ -128,7 +128,7 @@ void *ResetFunc(void *);
 
 static int get_ParamValue_From_TR69Agent(HOSTIF_MsgData_t *);
 static char stbMacCache[TR69HOSTIFMGR_MAX_PARAM_LEN] = {'\0'};
-static string reverseSSHArgs;
+static string reverseSSHArgs,shortsArgs,nonShortsArgs;
 map<string,string> stunnelSSHArgs;
 const string sshCommand = "/lib/rdk/startTunnel.sh";
 const string stunnelCommand = "/lib/rdk/startStunnel.sh";
@@ -2730,21 +2730,6 @@ int hostIf_DeviceInfo::get_xOpsDMMoCALogPeriod (HOSTIF_MsgData_t *stMsgData)
     return OK;
 }
 
-// Check SHORTS RFC
-bool hostIf_DeviceInfo::isShortsEnabled()
-{
-    HOSTIF_MsgData_t stRfcData = {0};
-    strncpy(stRfcData.paramName, SHORTS_RFC_ENABLE, strlen(SHORTS_RFC_ENABLE));
-
-    if((get_xRDKCentralComRFC(&stRfcData) == OK) && (strncmp(stRfcData.paramValue, "true", sizeof("true")) == 0))
-    {
-        RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] SHORTS enabled: %s \n",  __FUNCTION__, "True");
-        return true;
-    }
-    RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] SHORTS enabled: %s \n",  __FUNCTION__, "False");
-    return false;
-}
-
 // Find localhost port available in specified range for stunnel-client to listen
 int hostIf_DeviceInfo::findLocalPortAvailable()
 {
@@ -2789,6 +2774,7 @@ int hostIf_DeviceInfo::set_xOpsReverseSshTrigger(HOSTIF_MsgData_t *stMsgData)
     const string startShorts = "start shorts";
     bool trigger = strncmp(inputStr.c_str(),"start",strlen("start")) == 0;
     bool trigger_shorts = strncmp(inputStr.c_str(), startShorts.c_str(), startShorts.length()) == 0;
+    RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF," input: %s \n trigger_shorts : %d " ,inputStr.c_str(), trigger_shorts );
 
     if (trigger)
     {
@@ -2797,28 +2783,32 @@ int hostIf_DeviceInfo::set_xOpsReverseSshTrigger(HOSTIF_MsgData_t *stMsgData)
         {
 #endif
             // Run stunnel client to establish stunnel.
-            if (isShortsEnabled() && trigger_shorts) {
+            if (trigger_shorts) {
                 RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Starting Stunnel \n",__FUNCTION__);
-                RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] StunnelSSH Command  = /bin/sh %s %s %s %s %s %s \n",
+                RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] StunnelSSH Command  = /bin/sh %s %s %s %s %s %s %s %s \n",
                         __FUNCTION__,
                         stunnelCommand.c_str(),
                         stunnelSSHArgs.at("localport").c_str(),
                         stunnelSSHArgs.at("host").c_str(),
                         stunnelSSHArgs.at("hostIp").c_str(),
                         stunnelSSHArgs.at("stunnelport").c_str(),
-                        reverseSSHArgs.c_str());
-                v_secure_system("/bin/sh %s %s %s %s %s %s &", stunnelCommand.c_str(),
+                        reverseSSHArgs.c_str(),
+                        shortsArgs.c_str(),
+                        nonShortsArgs.c_str());
+                v_secure_system("/bin/sh %s %s %s %s %s %s %s %s &", stunnelCommand.c_str(),
                                 stunnelSSHArgs.at("localport").c_str(),
                                 stunnelSSHArgs.at("host").c_str(),
                                 stunnelSSHArgs.at("hostIp").c_str(),
                                 stunnelSSHArgs.at("stunnelport").c_str(),
-                                reverseSSHArgs.c_str());
-            } else {
+                                reverseSSHArgs.c_str(),
+                                shortsArgs.c_str(),
+                                nonShortsArgs.c_str());
+            }else {
 
                 RDK_LOG(RDK_LOG_INFO,LOG_TR69HOSTIF,"[%s] Starting SSH Tunnel \n",__FUNCTION__);
-                string command = sshCommand + " start " + reverseSSHArgs;
+                string command = sshCommand + " start " + reverseSSHArgs + nonShortsArgs.c_str();
                 system(command.c_str());
-            }
+             }
 #ifdef __SINGLE_SESSION_ONLY__
         }
         else
@@ -2897,13 +2887,13 @@ int hostIf_DeviceInfo::set_xOpsReverseSshArgs(HOSTIF_MsgData_t *stMsgData)
         }
 
         reverseSSHArgs +=  ":22 " + parsedMap["user"] + "@";
-        if (isShortsEnabled() && parsedMap.count("stunnelport")) {
+        if (parsedMap.count("stunnelport")) {
             string localPort = to_string(findLocalPortAvailable());
             if (localPort == "-1") {
                 RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Reserved ports are not availale... \n",__FUNCTION__);
                 return NOK;
             }
-            reverseSSHArgs += string("localhost") + " -p " + localPort;
+            shortsArgs = string("localhost") + " -p " + localPort;
 
             // Arguments for stunnel script in the form " Local port + Remote FQDN + Stunnel port "
             stunnelSSHArgs["localport"] = localPort;
@@ -2915,8 +2905,10 @@ int hostIf_DeviceInfo::set_xOpsReverseSshArgs(HOSTIF_MsgData_t *stMsgData)
                     parsedMap.at("host"),
                     parsedMap.at("hostIp"),
                     parsedMap.at("stunnelport"));
-        } else {
-            reverseSSHArgs += parsedMap["host"] + " -p " + parsedMap["sshport"];
+           nonShortsArgs = parsedMap["hostIp"] + " -p " + parsedMap["sshport"];
+        }else
+        {
+            nonShortsArgs = parsedMap["host"] + " -p " + parsedMap["sshport"];
         }
 
         RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] String is  : %s\n",__FUNCTION__,reverseSSHArgs.c_str());
