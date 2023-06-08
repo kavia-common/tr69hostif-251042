@@ -201,8 +201,23 @@ bool XBSStore::loadFromJson()
 
     if (partnerId.length() == 0)
     {
+#if defined(USE_BUILTIN_PARTNER_ID)
+#define xstr(s) lstr(s)
+#define lstr(s) #s
+        std::string l_partnerId = xstr(BUILTIN_PARTNER_ID);
+        if ( !l_partnerId.empty() && l_partnerId.compare("BUILTIN_PARTNER_ID")  ) {
+            partnerId = l_partnerId;
+            RDK_LOG (RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: Setting Built-in Partner ID : %s \n", __FUNCTION__, partnerId.c_str());
+            setRawValue(TR181_PARTNER_ID_KEY, partnerId.c_str(), HOSTIF_SRC_DEFAULT);
+        }
+        else {
+            RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "%s: Failed setting Built-in partnerId. Waiting on partnerId..\n", __FUNCTION__);
+            return false;
+        }
+#else
         RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: waiting on partnerId..\n", __FUNCTION__);
-	return false;
+	    return false;
+#endif
     }
 
     ifstream ifs_json(BS_JSON_FILE);
