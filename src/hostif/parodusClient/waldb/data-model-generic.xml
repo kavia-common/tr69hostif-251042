@@ -1436,6 +1436,22 @@
            <boolean/>
         </syntax>
       </parameter>
+      <parameter base="GraphiteURL" access="readWrite" notification="0" maxNotification="2" >
+        <syntax>
+          <string/>
+        </syntax>
+      </parameter>
+       <parameter base="PortNumber" access="readWrite" notification="0" maxNotification="2" >
+         <syntax>
+          <unsignedInt/>
+          <default type="factory" value="2003"/>
+         </syntax>
+       </parameter>      
+      <parameter base="Hostname" access="readWrite" notification="0" maxNotification="2" >
+        <syntax>
+          <string/>
+        </syntax>
+      </parameter>
      </object>
     <object base="Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.memcapture." access="readOnly" minEntries="0" maxEntries="1" >
       <parameter base="Enable" access="readWrite" notification="0" maxNotification="2" >
