@@ -490,7 +490,7 @@ static XMLNode* getList(XMLNode *pParent,char *paramName,char* currentParam,char
                 if( status && !isReccursiveCall) 
 		{
 			//TO DO: Since currentParam size is not predictable using strcpy
-			strncpy(currentParam, paramName, sizeof(currentParam)-1);
+			strcpy(currentParam, paramName);
 		}
                 // Append if current attribute contains {i} to current param
                 appendNextObject(currentParam, pAttrib->Value());
@@ -543,7 +543,7 @@ static XMLNode* getList(XMLNode *pParent,char *paramName,char* currentParam,char
                             replaceWithInstanceNumber(currentParam,i);
                             sChild = getList(pChild,tparaName,currentParam,ptrParamList,pParamDataTypeList,paramCount);
                             //TO DO:Since curretParam size is not predictable using strcpy
-			    strncpy(currentParam+len, INSTANCE_NUMBER_INDICATOR, sizeof(currentParam)-len);
+			    strcpy(currentParam+len, INSTANCE_NUMBER_INDICATOR);
 			    i++;
                         }
                         pChild = sChild;
